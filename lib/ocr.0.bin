@@ -1,0 +1,781 @@
+// 出典: NDLOCR-Lite Web (c) 2025 Yuta Hashimoto, CC BY 4.0 — 型注釈を除去して結合
+/**
+ * Canvas 非依存の画像処理ユーティリティ（RGBA バッファを直接操作）
+ *
+ * - Worker / Node（テスト）のどちらでも同じ結果になるよう、OffscreenCanvas を使わない
+ * - リサイズは本家 ndlocr-lite の前処理に合わせる
+ *     レイアウト(DEIM): PIL Image.resize (bicubic + antialias)
+ *     文字認識(PARSeq): cv2.resize INTER_LINEAR
+ */
+
+                            
+                                      
+               
+                
+ 
+
+/** 矩形領域を切り出す（範囲外はクリップ） */
+function cropRGBA(img           , x        , y        , w        , h        )            {
+  const x0 = Math.max(0, Math.min(img.width, Math.round(x)))
+  const y0 = Math.max(0, Math.min(img.height, Math.round(y)))
+  const x1 = Math.max(x0, Math.min(img.width, Math.round(x + w)))
+  const y1 = Math.max(y0, Math.min(img.height, Math.round(y + h)))
+  const cw = x1 - x0
+  const ch = y1 - y0
+  const out = new Uint8ClampedArray(cw * ch * 4)
+  for (let row = 0; row < ch; row++) {
+    const srcStart = ((y0 + row) * img.width + x0) * 4
+    out.set(img.data.subarray(srcStart, srcStart + cw * 4), row * cw * 4)
+  }
+  return { data: out, width: cw, height: ch }
+}
+
+/** 左右に分割（本家 process_cascade の 98 文字超え行の 2 分割用） */
+function splitHorizontalHalves(img           )                         {
+  const half = Math.floor(img.width / 2)
+  return [
+    cropRGBA(img, 0, 0, half, img.height),
+    cropRGBA(img, half, 0, img.width - half, img.height),
+  ]
+}
+
+/** 反時計回りに 90 度回転（cv2.ROTATE_90_COUNTERCLOCKWISE と同じ） */
+function rotate90CCW(img           )            {
+  const { width: w, height: h, data } = img
+  const out = new Uint8ClampedArray(w * h * 4)
+  // 出力サイズ: width = h, height = w
+  // dst(x', y') = src(x = w - 1 - y', y = x')
+  for (let yd = 0; yd < w; yd++) {
+    const xs = w - 1 - yd
+    for (let xd = 0; xd < h; xd++) {
+      const si = (xd * w + xs) * 4
+      const di = (yd * h + xd) * 4
+      out[di] = data[si]
+      out[di + 1] = data[si + 1]
+      out[di + 2] = data[si + 2]
+      out[di + 3] = data[si + 3]
+    }
+  }
+  return { data: out, width: h, height: w }
+}
+
+/**
+ * cv2.resize(INTER_LINEAR) 互換の双線形補間（アンチエイリアスなし）
+ * 出力は RGB 3ch の Float32（0-255）を HWC で返す
+ */
+function resizeBilinearRGB(img           , dw        , dh        )               {
+  const { width: sw, height: sh, data } = img
+  const out = new Float32Array(dw * dh * 3)
+  const sx = sw / dw
+  const sy = sh / dh
+
+  const x0s = new Int32Array(dw)
+  const x1s = new Int32Array(dw)
+  const fxs = new Float32Array(dw)
+  for (let x = 0; x < dw; x++) {
+    let fx = (x + 0.5) * sx - 0.5
+    let ix = Math.floor(fx)
+    fx -= ix
+    if (ix < 0) { ix = 0; fx = 0 }
+    if (ix >= sw - 1) { ix = sw - 1; fx = 0 }
+    x0s[x] = ix
+    x1s[x] = Math.min(ix + 1, sw - 1)
+    fxs[x] = fx
+  }
+
+  for (let y = 0; y < dh; y++) {
+    let fy = (y + 0.5) * sy - 0.5
+    let iy = Math.floor(fy)
+    fy -= iy
+    if (iy < 0) { iy = 0; fy = 0 }
+    if (iy >= sh - 1) { iy = sh - 1; fy = 0 }
+    const iy1 = Math.min(iy + 1, sh - 1)
+    const r0 = iy * sw
+    const r1 = iy1 * sw
+    for (let x = 0; x < dw; x++) {
+      const fx = fxs[x]
+      const a = (r0 + x0s[x]) * 4
+      const b = (r0 + x1s[x]) * 4
+      const c = (r1 + x0s[x]) * 4
+      const d = (r1 + x1s[x]) * 4
+      const o = (y * dw + x) * 3
+      for (let ch = 0; ch < 3; ch++) {
+        const top = data[a + ch] + (data[b + ch] - data[a + ch]) * fx
+        const bot = data[c + ch] + (data[d + ch] - data[c + ch]) * fx
+        // cv2 は uint8 画像に対して uint8 で出力するため丸める
+        out[o + ch] = Math.round(top + (bot - top) * fy)
+      }
+    }
+  }
+  return out
+}
+
+// --- PIL 互換 bicubic（antialias 付き）リサンプリング -------------------------
+
+function bicubicFilter(x        )         {
+  // PIL: a = -0.5
+  const a = -0.5
+  if (x < 0) x = -x
+  if (x < 1) return ((a + 2) * x - (a + 3)) * x * x + 1
+  if (x < 2) return (((x - 5) * x + 8) * x - 4) * a
+  return 0
+}
+
+                  
+                                             
+                                          
+               
+ 
+
+/** PIL ImagingResample の precompute_coeffs 相当 */
+function precomputeCoeffs(inSize        , outSize        )         {
+  const support0 = 2 // bicubic
+  const scale = inSize / outSize
+  const filterscale = Math.max(1, scale)
+  const support = support0 * filterscale
+  const ksize = Math.ceil(support) * 2 + 1
+  const bounds = new Int32Array(outSize * 2)
+  const weights = new Float32Array(outSize * ksize)
+  for (let xx = 0; xx < outSize; xx++) {
+    const center = (xx + 0.5) * scale
+    const ss = 1 / filterscale
+    let xmin = Math.floor(center - support + 0.5)
+    if (xmin < 0) xmin = 0
+    let xmax = Math.floor(center + support + 0.5)
+    if (xmax > inSize) xmax = inSize
+    xmax -= xmin
+    let ww = 0
+    for (let x = 0; x < xmax; x++) {
+      const w = bicubicFilter((x + xmin - center + 0.5) * ss)
+      weights[xx * ksize + x] = w
+      ww += w
+    }
+    if (ww !== 0) {
+      for (let x = 0; x < xmax; x++) weights[xx * ksize + x] /= ww
+    }
+    bounds[xx * 2] = xmin
+    bounds[xx * 2 + 1] = xmax
+  }
+  return { bounds, weights, ksize }
+}
+
+/**
+ * 画像を (side × side) の正方形に黒でパディングしてから (outSize × outSize) へ
+ * PIL Image.resize(BICUBIC) 互換でリサイズする。本家 deim.py の preprocess と同じ。
+ * 戻り値: RGB 3ch Uint8 (HWC)
+ */
+function padSquareResizePIL(img           , outSize        )                    {
+  const side = Math.max(img.width, img.height)
+  const cx = precomputeCoeffs(side, outSize)
+  const cy = precomputeCoeffs(side, outSize)
+
+  // 1) 水平方向: side 行のうち実画像のある行だけ計算（パディング行は 0）
+  //    PIL は各パスの結果を uint8 に丸めるため同様に丸める
+  const tmp = new Uint8ClampedArray(img.height * outSize * 3)
+  const { data, width: sw } = img
+  for (let y = 0; y < img.height; y++) {
+    const row = y * sw
+    for (let xx = 0; xx < outSize; xx++) {
+      const xmin = cx.bounds[xx * 2]
+      const xmax = cx.bounds[xx * 2 + 1]
+      const wbase = xx * cx.ksize
+      let r = 0, g = 0, b = 0
+      for (let x = 0; x < xmax; x++) {
+        const sx = xmin + x
+        if (sx >= sw) break // パディング領域は 0
+        const w = cx.weights[wbase + x]
+        const si = (row + sx) * 4
+        r += data[si] * w
+        g += data[si + 1] * w
+        b += data[si + 2] * w
+      }
+      const o = (y * outSize + xx) * 3
+      tmp[o] = Math.round(r)
+      tmp[o + 1] = Math.round(g)
+      tmp[o + 2] = Math.round(b)
+    }
+  }
+
+  // 2) 垂直方向
+  const out = new Uint8ClampedArray(outSize * outSize * 3)
+  for (let yy = 0; yy < outSize; yy++) {
+    const ymin = cy.bounds[yy * 2]
+    const ymax = cy.bounds[yy * 2 + 1]
+    const wbase = yy * cy.ksize
+    for (let xx = 0; xx < outSize; xx++) {
+      let r = 0, g = 0, b = 0
+      for (let y = 0; y < ymax; y++) {
+        const sy = ymin + y
+        if (sy >= img.height) break
+        const w = cy.weights[wbase + y]
+        const si = (sy * outSize + xx) * 3
+        r += tmp[si] * w
+        g += tmp[si + 1] * w
+        b += tmp[si + 2] * w
+      }
+      const o = (yy * outSize + xx) * 3
+      out[o] = Math.round(r)
+      out[o + 1] = Math.round(g)
+      out[o + 2] = Math.round(b)
+    }
+  }
+  return out
+}
+
+/**
+ * 画像を左上に置き、指定サイズまで白で余白を付ける（元画像は縮小しない）
+ * 領域 OCR 用: 小さな切り出し画像をそのままレイアウト認識に掛けると 800px へ大きく拡大され、
+ * 文字が学習時（ページ全体）より極端に大きくなって検出が崩れるため、元ページと同じ縮尺を保つ
+ */
+function padToSize(img           , width        , height        )            {
+  const W = Math.max(width, img.width)
+  const H = Math.max(height, img.height)
+  if (W === img.width && H === img.height) return img
+  const out = new Uint8ClampedArray(W * H * 4).fill(255)
+  for (let y = 0; y < img.height; y++) {
+    out.set(img.data.subarray(y * img.width * 4, (y + 1) * img.width * 4), y * W * 4)
+  }
+  return { data: out, width: W, height: H }
+}
+
+/**
+ * PARSeq 出力のデコード（本家 ndlocr-lite/src/parseq.py の read() と同じ処理）
+ *
+ * - 各位置で argmax を取り、ID=0（<eos>）が出たら終了
+ * - ID i は charList[i - 1] に対応（ID 1〜3 も通常の文字。特殊トークンではない）
+ * - PARSeq は自己回帰モデルなので CTC のような連続重複除去は行わない
+ */
+
+function argmaxDecode(logits                   , seqLength        , vocabSize        )           {
+  const ids           = []
+  for (let i = 0; i < seqLength; i++) {
+    const base = i * vocabSize
+    let maxIdx = 0
+    let maxVal = -Infinity
+    for (let v = 0; v < vocabSize; v++) {
+      const val = logits[base + v]
+      if (val > maxVal) {
+        maxVal = val
+        maxIdx = v
+      }
+    }
+    if (maxIdx === 0) break
+    ids.push(maxIdx)
+  }
+  return ids
+}
+
+function idsToText(ids          , charList          )         {
+  let out = ''
+  for (const id of ids) {
+    const ch = charList[id - 1]
+    if (ch !== undefined) out += ch
+  }
+  return out
+}
+
+/**
+ * NDLmoji.yaml の charset_train 文字列を文字配列に変換
+ * サロゲートペア（例: 𢌞）を 1 文字として扱うため Array.from を使う
+ */
+function parseCharset(charset        )           {
+  return Array.from(charset)
+}
+
+/** 本家 v2: 「、」「。」の前後にある半角スペースを除去 */
+function removeAsciiSpacesAroundJapanesePunctuation(text        )         {
+  let out = text
+  for (const p of ['、', '。']) {
+    out = out.split(` ${p}`).join(p).split(`${p} `).join(p)
+  }
+  return out
+}
+
+/**
+ * 読み順処理モジュール（XY-Cut アルゴリズム）
+ * 参照実装: ndlocr-lite/src/reading_order/xy_cut/block_xy_cut.py
+ *
+ * 旧実装（閾値ベース貪欲グループ化）の問題点:
+ *   - 閾値 = 中央値の30% ≈ 行幅の30%（縦書きで約9px）
+ *   - 同一段内の行間距離（30〜40px）がこの閾値を超えるため、同じ段の行が別グループに分裂
+ *   - ページ全体の空白構造（段間ギャップ）を認識できない
+ *
+ * XY-Cut が解決する点:
+ *   - ページを2Dグリッドに投影し、x/yヒストグラムの最大ゼロ区間（= 段間ギャップ）を検出
+ *   - 再帰的に分割することで複合レイアウトを正しく処理
+ *   - 縦書き x分割ノードで children を逆順にすることで右→左の段順を実現
+ */
+
+                                                        
+
+                  
+            
+            
+            
+            
+                    
+                       
+                  
+                          
+                                                
+ 
+
+function makeNode(x0        , y0        , x1        , y1        )         {
+  return { x0, y0, x1, y1, children: [], lineIndices: [], numLines: 0, numVerticalLines: 0, isXSplit: false }
+}
+
+class ReadingOrderProcessor {
+  // 正規化グリッドサイズ（参照実装の get_optimal_grid に対応）
+                   GRID = 100
+
+  /**
+   * 公開 API
+   * blocks が渡された場合はブロック割り当て優先、なければ XY-Cut にフォールバック
+   */
+  process(textBlocks             , blocks              , options                             = {})              {
+    if (!textBlocks || textBlocks.length === 0) return []
+    const { minConfidence = 0.1 } = options
+
+    const validBlocks = textBlocks.filter(
+      b => b.confidence >= minConfidence && b.text && b.text.trim().length > 0
+    )
+    if (validBlocks.length === 0) return []
+    if (validBlocks.length === 1) {
+      return [{ ...validBlocks[0], readingOrder: 1 }]
+    }
+
+    if (blocks && blocks.length > 0) {
+      return this.processWithBlocks(validBlocks, blocks)
+    }
+    return this.processXYCut(validBlocks)
+  }
+
+  /**
+   * DEIMモデルの text_block 出力を使って段割り→行ソートを行う
+   *
+   * 設計方針:
+   *   - 未割り当て行（text_block に収まらない行）を末尾追加せず「1行グループ」として扱い、
+   *     グループ bbox 全体に XY-Cut を実行して正しい位置に配置する
+   *   - text_block が段単位で正確なら XY-Cut の入力が整理されて精度向上
+   *   - text_block が不正確でも XY-Cut on all lines と同等に劣化するだけで悪化しない
+   */
+          processWithBlocks(lines             , blocks             )              {
+    // 1. 各行の中心点がどのブロック内に収まるか判定
+    const assigned = new Map                     ()
+    const unassigned              = []
+    for (const line of lines) {
+      const cx = line.x + line.width / 2
+      const cy = line.y + line.height / 2
+      const blockIdx = blocks.findIndex(
+        b => cx >= b.x && cx <= b.x + b.width && cy >= b.y && cy <= b.y + b.height
+      )
+      if (blockIdx >= 0) {
+        if (!assigned.has(blockIdx)) assigned.set(blockIdx, [])
+        assigned.get(blockIdx) .push(line)
+      } else {
+        unassigned.push(line)
+      }
+    }
+
+    // 2. カバー率が低い場合（< 70%）は XY-Cut にフォールバック
+    const allAssigned = [...assigned.values()].flat()
+    if (allAssigned.length < lines.length * 0.7) {
+      return this.processXYCut(lines)
+    }
+
+    // 3. グループを生成
+    //    - text_block 割り当て済みグループ: bbox = グループ内全行の外接矩形
+    //    - 未割り当て行: 各行を独立した 1 行グループとして扱う（末尾追加しない）
+                                                       
+    const groups          = []
+
+    for (const groupLines of assigned.values()) {
+      const x0 = Math.min(...groupLines.map(l => l.x))
+      const y0 = Math.min(...groupLines.map(l => l.y))
+      const x1 = Math.max(...groupLines.map(l => l.x + l.width))
+      const y1 = Math.max(...groupLines.map(l => l.y + l.height))
+      groups.push({ lines: groupLines, bbox: [x0, y0, x1, y1] })
+    }
+    for (const line of unassigned) {
+      groups.push({ lines: [line], bbox: [line.x, line.y, line.x + line.width, line.y + line.height] })
+    }
+
+    // 4. グループ bbox に XY-Cut を実行してグループ間の読み順を決定
+    const groupRanks = this.getXYCutRanks(groups.map(g => g.bbox))
+
+    // 5. グループを読み順にソート
+    const sortedGroups = groups
+      .map((g, i) => ({ ...g, rank: groupRanks[i] }))
+      .sort((a, b) => a.rank - b.rank)
+
+    // 6. 各グループ内の行を XY-Cut で整序
+    const result              = []
+    for (const group of sortedGroups) {
+      result.push(...(group.lines.length > 1 ? this.processXYCut(group.lines) : group.lines))
+    }
+
+    return result.map((b, i) => ({ ...b, readingOrder: i + 1 }))
+  }
+
+  /** XY-Cut アルゴリズムによる読み順推定（フォールバック） */
+          processXYCut(validBlocks             )              {
+    const rawBboxes = validBlocks.map(b => [b.x, b.y, b.x + b.width, b.y + b.height])
+    const ranks = this.getXYCutRanks(rawBboxes)
+    const result = validBlocks.map((block, i) => ({ ...block, readingOrder: ranks[i] + 1 }))
+    result.sort((a, b) => a.readingOrder - b.readingOrder)
+    return result
+  }
+
+  /** XY-Cut を rawBboxes に対して実行しランク配列を返すヘルパー */
+          getXYCutRanks(rawBboxes            )           {
+    if (rawBboxes.length === 0) return []
+    if (rawBboxes.length === 1) return [0]
+    const { normBboxes, w, h } = this.normalizeBboxes(rawBboxes)
+    const table = this.makeMeshTable(normBboxes, w, h)
+    const root = makeNode(0, 0, w, h)
+    this.xyCut(table, root)
+    this.assignBboxToNode(root, normBboxes)
+    this.sortNodes(root, normBboxes)
+    const ranks = new Array(rawBboxes.length).fill(-1)
+    this.getRanking(root, ranks, 0)
+    return ranks
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 normalize_bboxes に対応
+  // bboxes を [0, GRID] の整数グリッドにスケーリング
+  // ---------------------------------------------------------------------------
+          normalizeBboxes(bboxes            )                                                   {
+    const xMin = Math.min(...bboxes.map(b => b[0]))
+    const yMin = Math.min(...bboxes.map(b => b[1]))
+    const xMax = Math.max(...bboxes.map(b => b[2]))
+    const yMax = Math.max(...bboxes.map(b => b[3]))
+    const wPage = xMax - xMin
+    const hPage = yMax - yMin
+    if (wPage === 0 || hPage === 0) {
+      // 全ブロックが同一座標: 正規化不能 → そのまま返す
+      const norm = bboxes.map(() => [0, 0, 1, 1])
+      return { normBboxes: norm, w: 2, h: 2 }
+    }
+
+    // 短辺に GRID を割り当て、長辺はアスペクト比を維持
+    const isPortrait = hPage >= wPage
+    const xGrid = isPortrait ? this.GRID * (wPage / hPage) : this.GRID
+    const yGrid = isPortrait ? this.GRID : this.GRID * (hPage / wPage)
+    const w = Math.ceil(xGrid) + 1
+    const h = Math.ceil(yGrid) + 1
+
+    const normBboxes = bboxes.map(b => {
+      const nx0 = Math.max(0, Math.floor((b[0] - xMin) * xGrid / wPage))
+      const ny0 = Math.max(0, Math.floor((b[1] - yMin) * yGrid / hPage))
+      const nx1 = Math.min(w - 1, Math.ceil((b[2] - xMin) * xGrid / wPage))
+      const ny1 = Math.min(h - 1, Math.ceil((b[3] - yMin) * yGrid / hPage))
+      return [nx0, ny0, Math.max(nx0 + 1, nx1), Math.max(ny0 + 1, ny1)]
+    })
+    return { normBboxes, w, h }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 make_mesh_table に対応
+  // 正規化済み bboxes を w×h の 0/1 二値テーブルに描画
+  // ---------------------------------------------------------------------------
+          makeMeshTable(bboxes            , w        , h        )             {
+    const table             = Array.from({ length: h }, () => new Array(w).fill(0))
+    for (const [x0, y0, x1, y1] of bboxes) {
+      for (let y = y0; y < Math.min(y1, h); y++) {
+        for (let x = x0; x < Math.min(x1, w); x++) {
+          table[y][x] = 1
+        }
+      }
+    }
+    return table
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 calc_hist に対応
+  // 領域 [x0,y0,x1,y1] 内の x方向（列和）・y方向（行和）ヒストグラムを計算
+  // ---------------------------------------------------------------------------
+          calcHist(
+    table            , x0        , y0        , x1        , y1        
+  )                                       {
+    const xHist = new Array(x1 - x0).fill(0)
+    const yHist = new Array(y1 - y0).fill(0)
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const v = table[y][x]
+        xHist[x - x0] += v
+        yHist[y - y0] += v
+      }
+    }
+    return { xHist, yHist }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 calc_min_span に対応
+  // ヒストグラムの最小値が連続する最長区間を返す（= 最大ギャップ）
+  // 戻り値: [gapStart, gapEnd, score]  score = -minVal/maxVal（小さいほど明確なギャップ）
+  // ---------------------------------------------------------------------------
+          calcMinSpan(hist          )                           {
+    if (hist.length <= 1) return [0, hist.length, 0]
+    const minVal = Math.min(...hist)
+    const maxVal = Math.max(...hist)
+    let bestStart = 0, bestEnd = 0, bestLen = 0
+    let gapStart = -1
+    for (let i = 0; i <= hist.length; i++) {
+      if (i < hist.length && hist[i] === minVal) {
+        if (gapStart === -1) gapStart = i
+      } else {
+        if (gapStart !== -1) {
+          const len = i - gapStart
+          if (len > bestLen) { bestLen = len; bestStart = gapStart; bestEnd = i }
+          gapStart = -1
+        }
+      }
+    }
+    const score = maxVal > 0 ? -minVal / maxVal : 0
+    return [bestStart, bestEnd, score]
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 block_xy_cut に対応（再帰）
+  // ---------------------------------------------------------------------------
+          xyCut(table            , node        )       {
+    const { x0, y0, x1, y1 } = node
+    if (x0 >= x1 || y0 >= y1) return
+
+    const { xHist, yHist } = this.calcHist(table, x0, y0, x1, y1)
+    const [xBeg0, xEnd0, xVal] = this.calcMinSpan(xHist)
+    const [yBeg0, yEnd0, yVal] = this.calcMinSpan(yHist)
+    const xBeg = xBeg0 + x0, xEnd = xEnd0 + x0
+    const yBeg = yBeg0 + y0, yEnd = yEnd0 + y0
+
+    // 全域と一致する場合（分割不能）→ 再帰終了
+    if (x0 === xBeg && x1 === xEnd && y0 === yBeg && y1 === yEnd) return
+
+    // x/y どちらの方向で分割するかを決定（参照実装の条件式と同一）
+    if (yVal < xVal) {
+      this.splitX(table, node, xBeg, xEnd)
+    } else if (xVal < yVal) {
+      this.splitY(table, node, yBeg, yEnd)
+    } else if ((xEnd - xBeg) < (yEnd - yBeg)) {
+      this.splitY(table, node, yBeg, yEnd)
+    } else {
+      this.splitX(table, node, xBeg, xEnd)
+    }
+  }
+
+  // 参照実装 split_x → 左・ギャップ・右 の3ノードを追加し再帰
+          splitX(table            , parent        , gapX0        , gapX1        )       {
+    parent.isXSplit = true
+    const { x0, y0, x1, y1 } = parent
+    this.addChildAndCut(table, parent, x0, y0, gapX0, y1)
+    this.addChildAndCut(table, parent, gapX0, y0, gapX1, y1)
+    this.addChildAndCut(table, parent, gapX1, y0, x1, y1)
+  }
+
+  // 参照実装 split_y → 上・ギャップ・下 の3ノードを追加し再帰
+          splitY(table            , parent        , gapY0        , gapY1        )       {
+    parent.isXSplit = false
+    const { x0, y0, x1, y1 } = parent
+    this.addChildAndCut(table, parent, x0, y0, x1, gapY0)
+    this.addChildAndCut(table, parent, x0, gapY0, x1, gapY1)
+    this.addChildAndCut(table, parent, x0, gapY1, x1, y1)
+  }
+
+          addChildAndCut(
+    table            , parent        ,
+    x0        , y0        , x1        , y1        
+  )       {
+    if (x0 >= x1 || y0 >= y1) return
+    // 親ノードと同一領域なら追加しない（無限ループ防止）
+    if (x0 === parent.x0 && y0 === parent.y0 && x1 === parent.x1 && y1 === parent.y1) return
+    const child = makeNode(x0, y0, x1, y1)
+    parent.children.push(child)
+    this.xyCut(table, child)
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 assign_bbox_to_node に対応
+  // 各 bbox を最大 IoU の葉ノードに割り当て
+  // ---------------------------------------------------------------------------
+          assignBboxToNode(root        , bboxes            )       {
+    const leaves = this.collectLeaves(root)
+    const leafBboxes = leaves.map(l => [l.x0, l.y0, l.x1, l.y1])
+
+    for (let i = 0; i < bboxes.length; i++) {
+      const ious = this.calcIous(bboxes[i], leafBboxes)
+      let bestJ = 0, bestIou = -1
+      for (let j = 0; j < ious.length; j++) {
+        if (ious[j] > bestIou) { bestIou = ious[j]; bestJ = j }
+      }
+      leaves[bestJ].lineIndices.push(i)
+    }
+  }
+
+          collectLeaves(node        )           {
+    if (node.children.length === 0) return [node]
+    return node.children.flatMap(c => this.collectLeaves(c))
+  }
+
+  // IoU: 1対多
+          calcIous(box          , boxes            )           {
+    return boxes.map(b => {
+      const ix0 = Math.max(box[0], b[0])
+      const iy0 = Math.max(box[1], b[1])
+      const ix1 = Math.min(box[2], b[2])
+      const iy1 = Math.min(box[3], b[3])
+      const inter = Math.max(0, ix1 - ix0) * Math.max(0, iy1 - iy0)
+      if (inter === 0) return 0
+      const areaA = (box[2] - box[0]) * (box[3] - box[1])
+      const areaB = (b[2] - b[0]) * (b[3] - b[1])
+      return inter / (areaA + areaB - inter)
+    })
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 sort_nodes に対応
+  // 各ノード内の lineIndices と children をソートし、縦書き x分割ノードを逆順に
+  // ---------------------------------------------------------------------------
+          sortNodes(node        , bboxes            )                   {
+    if (node.lineIndices.length > 0) {
+      // 葉ノード: このノードに直接割り当てられた行をソート
+      const indices = node.lineIndices
+      node.numLines = indices.length
+      node.numVerticalLines = indices.filter(i => {
+        const b = bboxes[i]
+        return (b[2] - b[0]) < (b[3] - b[1])  // width < height
+      }).length
+
+      if (indices.length > 1) {
+        const isVert = this.isVertical(node)
+        indices.sort((a, b) => {
+          const ba = bboxes[a], bb = bboxes[b]
+          const ax0 = ba[0], ay0 = ba[1]
+          const bx0 = bb[0], by0 = bb[1]
+          // 縦書き: x降順 y昇順、横書き: y昇順 x昇順（参照実装 lexsort と同等）
+          if (isVert) return ax0 !== bx0 ? bx0 - ax0 : ay0 - by0
+          return ay0 !== by0 ? ay0 - by0 : ax0 - bx0
+        })
+      }
+    } else {
+      // 内部ノード: 子ノードを再帰的にソートして統計を集計
+      for (const child of node.children) {
+        const [n, v] = this.sortNodes(child, bboxes)
+        node.numLines += n
+        node.numVerticalLines += v
+      }
+      // 縦書きの x分割ノード → children を逆順（右→左）
+      if (node.isXSplit && this.isVertical(node)) {
+        node.children.reverse()
+      }
+    }
+    return [node.numLines, node.numVerticalLines]
+  }
+
+  // 縦書き判定: 縦長ブロックが過半数
+          isVertical(node        )          {
+    return node.numLines < node.numVerticalLines * 2
+  }
+
+  // ---------------------------------------------------------------------------
+  // 参照実装 get_ranking に対応（深さ優先で rank を付番）
+  // ---------------------------------------------------------------------------
+          getRanking(node        , ranks          , rank        )         {
+    for (const i of node.lineIndices) {
+      ranks[i] = rank++
+    }
+    for (const child of node.children) {
+      rank = this.getRanking(child, ranks, rank)
+    }
+    return rank
+  }
+}
+// 文字認識ワーカー: 1ページ分の画像を受け取り、行の位置と文字を返す。
+// ocr-core.js（NDLOCR-Lite Web 由来の画像処理・読み順）が、この前に結合される。
+let ort, sess = {}, charset;
+const CLASS = {block: 0, pillar: 8, folio: 9, rubi: 10, eqn: 12, table: 15, title: 16};
+const LINE = new Set([1, 2, 3, 4, 5, 16]);
+const SHAPE = {rec30: [1, 3, 24, 256], rec50: [1, 3, 24, 384], rec100: [1, 3, 24, 768]};
+
+async function init(m) {
+  ort = ORT;
+  ort.env.wasm.numThreads = 1;
+  ort.env.wasm.wasmBinary = m.wasm;
+  ort.env.logLevel = 'error';
+  charset = m.charset;
+  for (const k of ['layout', 'rec30', 'rec50', 'rec100']) if (m.models[k]) {
+    sess[k] = await ort.InferenceSession.create(m.models[k], {executionProviders: ['wasm'], graphOptimizationLevel: 'all', logSeverityLevel: 4});
+    m.models[k] = null;
+  }
+}
+
+async function detect(img) {
+  const N = 800, P = N * N, rgb = padSquareResizePIL(img, N), t = new Float32Array(3 * P);
+  const mean = [.485, .456, .406], std = [.229, .224, .225];
+  for (let c = 0; c < 3; c++) for (let i = 0; i < P; i++) t[c * P + i] = (rgb[i * 3 + c] / 255 - mean[c]) / std[c];
+  const s = sess.layout, feed = {[s.inputNames[0]]: new ort.Tensor('float32', t, [1, 3, N, N])};
+  if (s.inputNames[1]) feed[s.inputNames[1]] = new ort.Tensor('int64', BigInt64Array.from([BigInt(N), BigInt(N)]), [1, 2]);
+  const o = await s.run(feed), [cls, box, score, cnt] = s.outputNames.map(n => o[n]?.data);
+  const k = Math.max(img.width, img.height) / N, res = [];
+  for (let i = 0; i < score.length; i++) {
+    if (!(score[i] > .25)) continue;
+    const q = (j, max) => Math.min(Math.max(Math.trunc(box[i * 4 + j] * k), 0), max);
+    const x = q(0, img.width), y = q(1, img.height), w = q(2, img.width) - x, h = q(3, img.height) - y;
+    if (w < 10 || h < 10) continue;
+    res.push({x, y, w, h, score: score[i], cls: Number(cls[i]) - 1, cnt: cnt ? Number(cnt[i]) : 100});
+  }
+  return res;
+}
+
+const inter = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+// 重なった検出の整理: 大半が別の行に含まれる、または強く重なる行は片方だけ残す
+function dedupe(list) {
+  const keep = [];
+  for (const d of [...list].sort((a, b) => b.score - a.score)) {
+    if (keep.every(k => { const i = inter(k, d), A = k.w * k.h, B = d.w * d.h; return i / (A + B - i) < .5 && !(i / B >= .9 && A > B); })) keep.push(d);
+  }
+  return keep.filter(d => !keep.some(k => k !== d && k.w * k.h > d.w * d.h && inter(k, d) / (d.w * d.h) >= .9));
+}
+
+async function read(key, img, rotate = true) {
+  const [, , H, W] = SHAPE[key], src = rotate && img.height > img.width * .8 ? rotate90CCW(img) : img;
+  const r = resizeBilinearRGB(src, W, H), P = H * W, t = new Float32Array(3 * P);
+  for (let i = 0; i < P; i++) for (let c = 0; c < 3; c++) t[c * P + i] = r[i * 3 + 2 - c] / 127.5 - 1; // BGR順
+  const s = sess[key], o = (await s.run({[s.inputNames[0]]: new ort.Tensor('float32', t, SHAPE[key])}))[s.outputNames[0]];
+  return removeAsciiSpacesAroundJapanesePunctuation(idsToText(argmaxDecode(o.data, o.dims[1], o.dims[2]), charset));
+}
+const len = s => [...s].length;
+async function readLine(img, cnt) {
+  let t;
+  if (cnt === 3 && sess.rec30 && len(t = await read('rec30', img)) < 25) return t;
+  if ((cnt === 3 || cnt === 2) && sess.rec50 && len(t = await read('rec50', img)) < 45) return t;
+  t = await read('rec100', img);
+  if (len(t) >= 98 && img.height < img.width) {
+    const [a, b] = splitHorizontalHalves(img);
+    return await read('rec100', a) + await read('rec100', b);
+  }
+  return t;
+}
+
+async function page(img) {
+  const all = await detect(img), lines = dedupe(all.filter(d => LINE.has(d.cls)));
+  const blocks = all.filter(d => d.cls === CLASS.block);
+  const other = all.filter(d => !LINE.has(d.cls) && d.cls !== CLASS.block).map(({x, y, w, h, cls}) => ({x, y, w, h, cls}));
+  for (const l of lines) l.text = await readLine(cropRGBA(img, l.x, l.y, l.w, l.h), l.cnt);
+  const conv = b => ({x: b.x, y: b.y, width: b.w, height: b.h});
+  const sorted = new ReadingOrderProcessor().process(lines.map(l => ({...conv(l), text: l.text, confidence: 1, src: l})), blocks.map(conv));
+  return {w: img.width, h: img.height, other, blocks: blocks.map(({x, y, w, h}) => ({x, y, w, h})),
+    lines: sorted.map(({src: l}) => ({x: l.x, y: l.y, w: l.w, h: l.h, cls: l.cls, text: l.text}))};
+}
+
+let queue = Promise.resolve();
+onmessage = ({data: m}) => {
+  queue = queue.then(async () => {
+    try {
+      if (m.type === 'init') { await init(m); postMessage({type: 'ready'}); return; }
+      const t = performance.now();
+      const r = await page({data: new Uint8ClampedArray(m.buf), width: m.w, height: m.h});
+      postMessage({type: 'page', id: m.id, result: r, ms: performance.now() - t});
+    } catch (e) { postMessage({type: 'error', id: m.id, message: String(e?.message ?? e)}); }
+  });
+};

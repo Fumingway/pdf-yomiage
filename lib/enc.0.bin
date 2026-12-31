@@ -1,0 +1,29 @@
+// 音声ファイル化ワーカー: 波形を順に受け取り、MP3 または WAV にまとめる（この前に lamejs が結合される）
+let job;
+const pcm = f => { const o = new Int16Array(f.length); for (let i = 0; i < f.length; i++) o[i] = Math.max(-1, Math.min(1, f[i])) * 32767; return o; };
+function id3({title, album, track}) {
+  const frame = (id, s) => { const u = new Uint8Array(3 + s.length * 2), v = new DataView(u.buffer); u[0] = 1; u[1] = 0xff; u[2] = 0xfe; for (let i = 0; i < s.length; i++) v.setUint16(3 + i * 2, s.charCodeAt(i), true);
+    const h = new Uint8Array(10); h.set([...id].map(c => c.charCodeAt(0))); new DataView(h.buffer).setUint32(4, u.length); return [h, u]; };
+  const parts = [frame('TIT2', title), frame('TALB', album), frame('TRCK', String(track))].flat(), n = parts.reduce((a, p) => a + p.length, 0);
+  return [new Uint8Array([0x49, 0x44, 0x33, 3, 0, 0, n >> 21 & 127, n >> 14 & 127, n >> 7 & 127, n & 127]), ...parts];
+}
+function wav(chunks, rate) {
+  const n = chunks.reduce((a, c) => a + c.byteLength, 0), h = new DataView(new ArrayBuffer(44)), s = (o, t) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+  s(0, 'RIFF'); h.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true);
+  h.setUint32(24, rate, true); h.setUint32(28, rate * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true); s(36, 'data'); h.setUint32(40, n, true);
+  return [h.buffer, ...chunks];
+}
+onmessage = ({data: m}) => {
+  try {
+    if (m.type === 'start') job = {...m, chunks: [], n: 0, enc: m.format === 'mp3' ? new lamejs.Mp3Encoder(1, m.rate, m.kbps) : null};
+    else if (m.type === 'add') {
+      const p = pcm(m.audio); job.n += p.length;
+      if (job.enc) { const b = job.enc.encodeBuffer(p); if (b.length) job.chunks.push(new Uint8Array(b)); } else job.chunks.push(p);
+    } else if (m.type === 'end') {
+      let parts; if (job.enc) { const b = job.enc.flush(); if (b.length) job.chunks.push(new Uint8Array(b)); parts = [...id3(job.tag), ...job.chunks]; } else parts = wav(job.chunks, job.rate);
+      const blob = new Blob(parts, {type: job.enc ? 'audio/mpeg' : 'audio/wav'}), sec = job.n / job.rate; job = null;
+      postMessage({id: m.id, ok: {blob, sec}}); return;
+    }
+    postMessage({id: m.id, ok: true});
+  } catch (e) { postMessage({id: m.id, error: String(e?.message ?? e)}); }
+};
