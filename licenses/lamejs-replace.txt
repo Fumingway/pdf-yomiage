@@ -1,0 +1,6 @@
+lamejs の差し替え方
+
+1. lamejs-1.2.7-source.zip を展開して改変し、README と vite.config.ts に従ってビルドします（出力: dist/lamejs.iife.js）。
+2. できたファイルを lib/lamejs.0.bin に置き換えます（3.5MB を超える場合は lamejs.1.bin 以降に分割）。
+3. index.html の「const MANIFEST=」にある "lamejs" の parts（分割数）、size（バイト数）、sha256（ハッシュ値）を、新しいファイルに合わせて書き換えます。
+4. 書き換えたファイル一式を、ご自身のHTTPSサーバーに置きます。
