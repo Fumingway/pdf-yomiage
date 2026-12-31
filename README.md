@@ -35,6 +35,7 @@
 - 画像と読み順の処理: NDLOCR-Lite Web（橋本雄太氏、CC BY 4.0、改変あり）
 - 音声合成: chibi-runtime / chibi-tts / chibi-yomi（Apache-2.0、改変あり）
 - PDFの表示: pdf.js（Apache-2.0、改変あり）　文字認識の実行: ONNX Runtime（MIT、改変あり）
+- 部品表（SBOM、CycloneDX 1.6）: [licenses/sbom.cdx.json](licenses/sbom.cdx.json)
 - MP3出力: lamejs / LAME（LGPL-3.0、改変なし。ソースコードを `licenses` に同梱）
 
 国立国会図書館、および各ソフトウェアの作者が、このアプリを推奨・保証するものではありません。
