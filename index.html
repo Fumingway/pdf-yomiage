@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src blob: data:; media-src blob: data:; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PDF読み上げ"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161415" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><title>PDF読み上げ</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161415);--ink:light-dark(#1b1718,#efeaea);--sub:light-dark(#635c5e,#aaa2a4);--line:light-dark(#d9d5d6,#3a3536);--desk:light-dark(#b9b5b6,#0e0c0d);--soft:light-dark(#f3f1f1,#221f20);--wine:light-dark(#6d1a2e,#d98097);--on:light-dark(#fff,#1b1015);--hit:light-dark(#f6dfe4,#4a1f2b)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;-webkit-text-size-adjust:100%}
+button,select,input,textarea{font:inherit;color:inherit}button,select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px}
+button:disabled{opacity:.4}.pri{background:var(--wine);color:var(--on);border-color:var(--wine);font-weight:600}:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+input[type=text],input[type=number],input[type=password],textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+input[type=range]{accent-color:var(--wine);width:100%;min-height:36px}input[type=checkbox]{accent-color:var(--wine);width:22px;height:22px;flex:none}
+header{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;border-bottom:1px solid var(--line);min-height:52px}header b{color:var(--wine);font-size:18px}#fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:14px}
+#start{overflow:auto;padding:20px 16px 40px;-webkit-overflow-scrolling:touch}#start>*{max-width:640px;margin-inline:auto}
+#drop h1{font-size:28px;line-height:1.35;margin:4px 0 8px;text-wrap:balance}#drop p{color:var(--sub);margin:0 0 16px}#drop .pri{width:100%;min-height:52px;font-size:17px}#drop small{display:block;margin-top:10px;font-size:13px;color:var(--sub)}
+.box{background:var(--soft);border-radius:10px;padding:16px;margin-bottom:18px}.box h2{margin:0 0 8px}.box ol{margin:0 0 12px;padding-left:1.4em}
+h2{font-size:18px;margin:28px 0 8px}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item b{overflow-wrap:anywhere;font-weight:600}.item small{color:var(--sub);grid-column:1}.item .a{grid-column:2;grid-row:1/3;display:flex;gap:6px}.item.t .a{grid-column:1/-1;grid-row:auto}.item.t button{flex:1}
+main{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+[role=tablist]{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-bottom:1px solid var(--line)}[role=tab]{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:8px 2px;font-size:15px}[role=tab][aria-selected=true]{border-color:var(--wine);font-weight:600;background:var(--bg)}
+.nav{display:flex;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line)}.nav button{padding:6px 12px}.nav input{width:66px;text-align:right}.nav .pri{margin-left:auto}
+.pane{overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 40px}#view{overflow:auto;padding:10px;background:var(--desk);display:grid;place-items:start center}#sheet{position:relative;background:#fff;line-height:0}#sheet canvas{display:block;max-width:none}#sheet svg{position:absolute;inset:0;width:100%;height:100%}#sheet rect.l{fill:transparent}#sheet rect.h{fill:#a3213f;fill-opacity:.24;pointer-events:none}
+#text{font:19px/1.95 "Hiragino Mincho ProN","Noto Serif CJK JP",serif;-webkit-touch-callout:none}#text p{margin:0 0 .7em}#text h3{font-size:22px;margin:.6em 0 .4em;line-height:1.5}#text span{border-radius:3px;padding:2px 0}#text span.on{background:var(--hit);box-shadow:0 2px 0 var(--wine)}#text span.ed{text-decoration:underline dotted var(--wine)}#p-text.edit #text span{box-shadow:inset 0 -1px 0 var(--sub)}
+.note{color:var(--sub);font:14px/1.7 -apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif}.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+#chaps{border-top:1px solid var(--line);margin:0 0 14px}.ch{display:grid;grid-template-columns:auto minmax(0,1fr) 72px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.ch input[type=number]{text-align:right}.ch>button{grid-column:3;grid-row:2;padding:4px}.ch small{grid-column:1/3;grid-row:2;color:var(--sub)}
+progress{width:100%;height:8px;accent-color:var(--wine)}.dic{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}.opt{display:flex;gap:10px;align-items:center;min-height:44px}
+footer{background:#1b1718;color:#f3eeef;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px}footer button,footer select{background:#2e2829;border-color:#554c4e;color:#f3eeef}footer .pri{background:#8c2440;border-color:#8c2440;color:#fff}
+#stat div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#stat small{color:#b9afb1}.btns{display:grid;grid-template-columns:1fr 1.5fr 1fr 52px;gap:8px}.btns button{padding:6px 4px}footer label{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;font-size:15px}footer input[type=range]{accent-color:#d98097;min-height:32px}footer output{text-align:right;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:20px;width:min(520px,94vw)}dialog::backdrop{background:#0009}dialog h2{margin:0 0 10px}.sl{display:grid;grid-template-columns:5.2em 1fr 4em;gap:10px;align-items:center;margin:6px 0}.sl output{text-align:right}.end{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:12px;right:12px;bottom:190px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:9}
+@media(min-width:760px) and (min-height:600px){footer{grid-template-columns:minmax(0,1fr) auto 280px;align-items:center;gap:18px}}
+@media(max-height:480px){.nav{display:none}footer{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}footer label{display:none}}
+.note a{color:var(--wine)}</style></head><body>
+<header><button id="open" hidden>本棚</button><b id="brand">PDF読み上げ</b><span id="fname"></span></header>
+<section id="start">
+<div class="box" id="install" hidden><h2>ホーム画面に追加してください</h2><ol><li>Safariの共有ボタン（四角から矢印が出た印）を押す</li><li>「ホーム画面に追加」を選び、「追加」を押す</li><li>ホーム画面の「PDF読み上げ」から開く</li></ol><button id="skipinst">追加せずに使う</button></div>
+<div class="box" id="setup" hidden><h2>最初に部品を保存します</h2><p class="note" id="setupnote"></p><progress id="setupbar" max="1" value="0" hidden></progress><button class="pri" id="setupgo">保存を始める</button></div>
+<div id="drop" hidden><h1>スキャンしたPDFを、声で読む</h1><p>縦書き・横書きの文字を認識して読み上げます。</p><button class="pri" id="pick">PDFを選ぶ</button><small>300MBまで。PDFも文章も音声も、このiPhoneの外には送信されません。</small><input type="file" id="file" accept="application/pdf,.pdf" hidden></div>
+<div id="shelf"></div></section>
+<main id="main" hidden>
+<div role="tablist"><button role="tab" id="t-text" aria-selected="true">本文</button><button role="tab" id="t-img" aria-selected="false">画像</button><button role="tab" id="t-chap" aria-selected="false">章と音声</button><button role="tab" id="t-set" aria-selected="false">設定</button></div>
+<div class="nav" id="nav"><button id="pp" aria-label="前のページ">前へ</button><input type="number" inputmode="numeric" id="pno" min="1" aria-label="ページ番号"><span id="ptotal"></span><button id="np" aria-label="次のページ">次へ</button><button class="pri" id="fromhere">ここから読む</button></div>
+<div style="display:grid;overflow:hidden">
+<div class="pane" id="p-text" role="tabpanel"><div class="row"><button id="editmode" aria-pressed="false">文を直す</button></div><div id="text"></div></div>
+<div id="p-img" role="tabpanel" hidden style="display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden"><div id="view"><div id="sheet"><canvas id="cv"></canvas><svg id="ov" preserveAspectRatio="none"></svg></div></div><div class="nav"><button id="rot">全ページを90度回転</button></div></div>
+<div class="pane" id="p-chap" role="tabpanel" hidden><h2 style="margin-top:0">章</h2><p class="note" id="chapnote"></p><div class="row"><button id="detect">章を自動で探す</button><button id="addch">表示中のページから章を始める</button></div><div id="chaps"></div>
+<h2>画面を消して聞く音声</h2><p class="note" id="xstat" aria-live="polite">選んだ章を1本の音声にまとめて、この端末に保存します。画面を消しても続けて聞けるようにするためです。</p><progress id="xbar" max="1" value="0" hidden></progress><div class="row"><select id="fmt" aria-label="音質"><option value="mp3-64">標準（1時間 約29MB）</option><option value="mp3-128">高音質（1時間 約58MB）</option></select><button class="pri" id="export">選んだ章を音声にする</button><button id="stopx" hidden>中止</button></div><div id="tracks"></div></div>
+<div class="pane" id="p-set" role="tabpanel" hidden><h2 style="margin-top:0">読み方の登録</h2><p class="note">読み間違える語を、カタカナで登録します。</p><div id="dics"></div><button id="adddic">語を追加</button>
+<h2>読み飛ばすもの</h2><label class="opt"><input type="checkbox" id="o-skipNote">注（脚注・割注）</label><label class="opt"><input type="checkbox" id="o-skipCaption">図や写真の説明文</label><label class="opt"><input type="checkbox" id="o-skipTable">表の中の文字</label><label class="opt"><input type="checkbox" id="o-skipRef">文献番号（[1] など）</label>
+<h2>保存</h2><label class="opt"><input type="checkbox" id="o-save">開いたPDFと認識結果を、この端末に保存する</label><button id="wipe">PDF・認識結果・音声をすべて消去</button><select id="o-workers" hidden><option>1</option></select><h2>このアプリについて</h2><p class="note">文字認識に国立国会図書館の「NDLOCR-Lite」（CC BY 4.0、一部を改変して利用）、音声に「chibi-tts」、MP3出力に「LAME」（lamejs、LGPL-3.0）などを使用しています。<a href="licenses/index.html">ライセンスの一覧</a></p><p class="note">書籍などの著作物から作った音声は、個人や家庭内で楽しむ範囲でご利用ください。業務での利用、共有、公開には、原則として著作権者の許可が必要です。</p></div>
+</div></main>
+<footer id="bar" hidden><div id="stat"><div id="now"></div><small id="sub"></small></div>
+<div class="btns"><button id="prev">前の文</button><button class="pri" id="play">再生</button><button id="next">次の文</button><button id="tune" aria-label="声の調整">声</button></div>
+<label id="spl">速さ <input type="range" id="speed" min="0.5" max="3" step="0.05"><output id="speedv"></output></label><label id="skl" hidden>位置 <input type="range" id="seek" min="0" max="1" step="1"><output id="seekv"></output></label></footer>
+<dialog id="dtune"><h2>声の調整</h2><div class="sl"><label for="voice">声</label><select id="voice" style="grid-column:2/-1"><option value="0">ヤマト（低い声）</option><option value="1">ミオ（高い声）</option></select></div><div class="sl"><label for="pitch">高さ</label><input type="range" id="pitch" min="-8" max="8" step="0.5"><output id="pitchv"></output></div><div class="sl"><label for="body">太さ</label><input type="range" id="body" min="-3" max="3" step="0.25"><output id="bodyv"></output></div><div class="sl"><label for="range">抑揚</label><input type="range" id="range" min="0.4" max="1.8" step="0.1"><output id="rangev"></output></div><div class="sl"><label for="gap">文の間</label><input type="range" id="gap" min="0" max="1.5" step="0.1"><output id="gapv"></output></div><p class="note">作成済みの音声には、速さだけが反映されます。</p><div class="end"><button id="reset">標準に戻す</button><button id="sample">試しに聞く</button><button class="pri" id="dtuneok">閉じる</button></div></dialog>
+<dialog id="dedit"><h2>文を直す</h2><textarea id="etext" rows="6" aria-label="読み上げる文"></textarea><p class="note">空にすると、この文は読み飛ばします。</p><div class="end"><button id="eback">認識結果に戻す</button><button id="ecancel">キャンセル</button><button class="pri" id="esave">保存</button></div></dialog>
+<dialog id="dpass"><h2>パスワードが必要なPDFです</h2><input type="password" id="pass" aria-label="PDFのパスワード" autocomplete="off"><p class="note" id="passerr"></p><div class="end"><button id="passno">やめる</button><button class="pri" id="passok">開く</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+// 認識した行 → 段落 → 文、および章の検出。画面に依存しない処理だけを置く。
+const T = (() => {
+  const inter = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  const median = a => a.length ? [...a].sort((x, y) => x - y)[a.length >> 1] : 0;
+  const isV = l => l.h > l.w && [...l.text].length > 1;
+  const END = /[。．.！？!?…」』）)】〉》"”]$/;
+  const HEAD = /^\s*(第\s*[0-9０-９一二三四五六七八九十百〇零]+\s*[章部編篇話回講]|(序|終)章|プロローグ|エピローグ|はじめに|おわりに|まえがき|あとがき|序文|結語|付録|Chapter\s*[0-9IVX]+|Appendix)/i;
+  const SECTION = /^\s*[0-9０-９]{1,2}\s*[.．]\s*(?![0-9０-９])\S/;
+
+  // 柱・ノンブル・ルビ（と設定に応じて注・図表）を除き、本文の行だけにする
+  function body(page, opt = {}) {
+    const thick = l => Math.min(l.w, l.h), main = page.lines.filter(l => l.cls === 1), med = median(main.map(thick));
+    const drop = page.other.filter(o => [8, 9, 10].includes(o.cls) || (opt.skipTable !== false && o.cls === 15));
+    return page.lines.map((l, i) => ({...l, i})).filter(l => {
+      if (!l.text.trim()) return false;
+      if (drop.some(o => inter(o, l) / (l.w * l.h) > .5)) return false;
+      if (l.cls === 3 || (opt.skipNote !== false && (l.cls === 4 || l.cls === 5)) || (opt.skipCaption && l.cls === 2)) return false;
+      if (med && l.cls !== 16 && thick(l) < med * .45) return false;                       // ルビ
+      const cy = (l.y + l.h / 2) / page.h, edge = cy < .07 || cy > .93;
+      if (edge && /^[\s\-–—―・.|｜]*([0-9０-９]{1,4}|[ivxlc]{1,6})[\s\-–—―・.|｜]*$/i.test(l.text)) return false; // ページ番号
+      return true;
+    });
+  }
+
+  // 行を段落にまとめる。戻り値: [{title, lines:[行], text, map:[{i, from, to}], open}]
+  function paragraphs(page, opt) {
+    const L = body(page, opt), out = [];
+    const start = l => isV(l) ? l.y : l.x, end = l => isV(l) ? l.y + l.h : l.x + l.w, th = l => Math.min(l.w, l.h);
+    // 行の並び（段）ごとに、行頭・行末の標準位置を求める
+    const near = l => L.filter(m => isV(m) === isV(l) && m.cls === l.cls && Math.min(end(m), end(l)) - Math.max(start(m), start(l)) > .3 * (end(m) - start(m)) && Math.abs(start(m) - start(l)) < th(l) * 4);
+    const info = new Map(L.map(l => { const n = near(l); return [l, {s: Math.min(...n.map(start)), e: Math.max(...n.map(end))}]; }));
+    // 傾いたスキャンでは行頭が少しずつずれるため、直前後の行との差で字下げを判定する
+    let cur = null, prev = null;
+    for (const l of L) {
+      const title = l.cls === 16, t = th(l), a = info.get(l);
+      let brk = !cur || title !== cur.title || (title && !sameHeading(prev, l));
+      if (!brk && !title) {
+        const p = info.get(prev), same = isV(prev) === isV(l);
+        const ended = END.test(prev.text.trim()), shortPrev = p.e - end(prev) > t * 1.6;
+        const indent = same && start(l) - Math.min(start(prev), a.s + t) > -t && start(l) - a.s > t * .5 && start(l) - a.s < t * 3;
+        brk = prev.cls !== l.cls || (ended && (shortPrev || indent)) || (shortPrev && indent) || /^[「『・●■◆○]/.test(l.text) && ended;
+      }
+      if (brk) { cur = {title, text: '', map: []}; out.push(cur); }
+      let s = l.text.trim();
+      if (/[A-Za-z]-$/.test(cur.text) && /^[a-z]/.test(s)) { cur.text = cur.text.slice(0, -1); cur.map.at(-1).to--; }
+      else if (/[A-Za-z0-9,.;:)]$/.test(cur.text) && /^[A-Za-z0-9(]/.test(s)) cur.text += ' ';
+      cur.map.push({i: l.i, from: cur.text.length, to: cur.text.length + s.length}); cur.text += s; prev = l;
+    }
+    const last = out.at(-1);
+    if (last && !last.title && !END.test(last.text)) { const p = info.get(prev); last.open = p.e - end(prev) < th(prev) * 1.6; }
+    if (out[0] && !out[0].title) out[0].cont = true;
+    return out;
+  }
+  // 見出しが2行に分かれている場合だけ1つにまとめる
+  const sameHeading = (a, b) => isV(a) === isV(b) && !HEAD.test(b.text) && !SECTION.test(b.text) && Math.abs(Math.min(a.w, a.h) - Math.min(b.w, b.h)) < 12
+    && (isV(a) ? a.x - (b.x + b.w) < a.w * .8 && a.x > b.x : b.y - (a.y + a.h) < a.h * .8 && b.y > a.y);
+
+  // 段落を文に分ける。括弧の中では切らない（長すぎる会話文を除く）
+  function split(text) {
+    const out = []; let from = 0, depth = 0;
+    const push = to => { if (to > from) out.push([from, to]); from = to; };
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if ('「『（(【〈《“'.includes(c)) depth++;
+      else if ('」』）)】〉》”'.includes(c)) { depth = Math.max(0, depth - 1); if (!depth && '」』'.includes(c) && '「『'.includes(text[i + 1])) push(i + 1); }
+      const stop = '。！？!?'.includes(c) || (c === '．' && !/[0-9０-９]/.test(text[i + 1] ?? '')) || (c === '.' && /[A-Za-z)\]]/.test(text[i - 1] ?? '') && /^\s+[A-Z]|^\s*$/.test(text.slice(i + 1, i + 4)));
+      if (stop && (depth === 0 || i - from > 120)) {
+        while (i + 1 < text.length && '。！？!?」』）)】〉》”'.includes(text[i + 1])) { if ('」』）)】〉》”'.includes(text[i + 1])) depth = Math.max(0, depth - 1); i++; }
+        push(i + 1);
+      } else if (i - from > 240 && '、，,；; '.includes(c)) push(i + 1);
+    }
+    push(text.length);
+    return out.filter(([a, b]) => /[\p{L}\p{N}]/u.test(text.slice(a, b)));
+  }
+
+  // ページ → 文のリスト [{text, para(段落の終わりか), title, spans:[{page, i, a, b}]}]
+  // spans は、元画像の行 i のうち a〜b（0〜1）の範囲を指す
+  function sentences(page, pageNo, opt) {
+    const P = paragraphs(page, opt), out = [];
+    P.forEach((p, k) => {
+      const ss = split(p.text);
+      ss.forEach(([a, b], j) => {
+        const spans = p.map.filter(m => m.to > a && m.from < b).map(m => ({page: pageNo, i: m.i, a: Math.max(0, (a - m.from) / (m.to - m.from)), b: Math.min(1, (b - m.from) / (m.to - m.from))}));
+        out.push({text: p.text.slice(a, b).trim(), title: p.title, para: j === ss.length - 1, spans, page: pageNo,
+          open: !!p.open && k === P.length - 1 && j === ss.length - 1, cont: !!p.cont && k === 0 && j === 0});
+      });
+    });
+    return out;
+  }
+
+  // ページをまたいで切れた文をつなぐ。a: 前ページの文、b: 次ページの文（どちらも書き換えない）
+  function join(a, b) {
+    const x = a.at(-1), y = b[0];
+    if (!x?.open || !y?.cont || x.edited || y.edited) return null;
+    const gap = /[A-Za-z0-9,]$/.test(x.text) && /^[A-Za-z0-9]/.test(y.text) ? ' ' : '';
+    return {...x, text: x.text + gap + y.text, spans: [...x.spans, ...y.spans], para: y.para, open: y.open, joined: true};
+  }
+
+  // 認識済みページから章の見出しを探す。目次ページ（見出しが並ぶページ）は除く
+  function chapters(pages, opt) {
+    const hit = [];
+    for (const [no, page] of [...pages].sort((a, b) => a[0] - b[0])) {
+      const ps = paragraphs(page, opt), heads = [];
+      ps.forEach(p => { const t = p.text.trim(); if (HEAD.test(t) && [...t].length <= 45 && !/[。、]$/.test(t) && (p.title || p.map.length <= 2 && !END.test(t.replace(/[）)」』]$/, '')))) heads.push({page: no, line: p.map[0].i, title: tidy(t), toc: /[…・.．]{3,}|\s?[0-9０-９]{1,4}$/.test(t) && !/^\S+$/.test(t.replace(/^\s*第?\s*[0-9０-９]+/, '')), strong: p.title}); });
+      if (heads.length >= 4 || (heads.length >= 2 && heads.filter(h => h.toc).length >= heads.length / 2) || ps.slice(0, 3).some(p => /^(目\s*次|contents)$/i.test(p.text.trim()))) continue;
+      hit.push(...heads);
+    }
+    // 同じ見出しが続くページ（柱の取り残し）は最初だけ残す
+    return hit.filter((h, i) => hit.findIndex(g => key(g.title) === key(h.title)) === i);
+  }
+  const key = s => s.normalize('NFKC').replace(/\s/g, '');
+  const tidy = s => s.replace(/^(\s*第\s*[0-9０-９一二三四五六七八九十百〇零]+\s*[章部編篇話回講])\s*(?=\S)/, '$1 ').replace(/^((?:序|終)章)\s*(?=\S)/, '$1 ').trim();
+
+  // 5桁以上の整数を「124万8000」のように区切る（桁の読み違いを防ぐ）
+  const big = d => { let n = BigInt(d), out = ''; for (const [u, v] of [['兆', 10n ** 12n], ['億', 10n ** 8n], ['万', 10n ** 4n]]) if (n >= v) { out += n / v + u; n %= v; } return n || !out ? out + n : out; };
+
+  // 読み上げ用の整形。画面の文字は変えない
+  function speakable(s, {skipRef = true, skipUrl = true} = {}) {
+    // 丸数字・ローマ数字は、NFKC で区別が失われる前に置き換える
+    let t = s.replace(/[①-⑳]/g, c => `${c.charCodeAt(0) - 0x245f}、`).replace(/[Ⅰ-Ⅻ]/g, c => c.charCodeAt(0) - 0x215f).normalize('NFKC');
+    t = t.replace(/^\s*[(\[]?(\d{1,2})\)\s*(?=\D)/, '$1、').replace(/([\s。、])\((\d{1,2})\)\s*(?=[^\d\s])/g, '$1$2、');
+    if (skipUrl) t = t.replace(/https?:\/\/[\x21-\x7e]+/g, m => 'ユーアールエル' + (/[)\]]$/.test(m) ? '' : ''));
+    if (skipRef) t = t.replace(/\[\s*\d+(\s*[-–,、]\s*\d+)*\s*\]/g, '').replace(/[※*†‡]\s*\d*/g, '');
+    t = t.replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+      .replace(/(?<![\d.\-A-Za-z])[1-9]\d{4,15}(?![\d\-]|\.\d)/g, big)
+      .replace(/(\d)\s*([μµmn]?)(M|m|L|l|g|s|mol)(?![A-Za-z])/g, (m, d, p, u) => p === 'μ' || p === 'µ' || (u === 'M' && p) || (p === 'n' && u !== 's') ? d + {'μ': 'マイクロ', 'µ': 'マイクロ', m: 'ミリ', n: 'ナノ'}[p] + {M: 'モーラー', m: 'メートル', L: 'リットル', l: 'リットル', g: 'グラム', s: '秒', mol: 'モル'}[u] : m)
+      .replace(/([0-9A-Za-zぁ-んァ-ヶー一-龠])\s*<\s*(?=[\d.])/g, '$1小なり').replace(/([0-9A-Za-zぁ-んァ-ヶー一-龠])\s*>\s*(?=[\d.])/g, '$1大なり')
+      .replace(/(\d)\s*[~〜～–]\s*(?=\d)/g, '$1から').replace(/(モーラー|メートル|リットル|グラム|[a-zA-Z%℃年月日時分])\s*[~〜～–]\s*(?=\d)/g, '$1から')
+      .replace(/(\d+)\s*\/\s*(\d+)(?!\s*[\/\d])(?<!\/\d+\/\d+)/g, (m, a, b, i, all) => all[i - 1] === '/' || /\d/.test(all[i - 1] ?? '') ? m : `${b}分の${a}`)
+      .replace(/(\d)\s*(°C|℃)/g, '$1度').replace(/±/g, 'プラスマイナス').replace(/(\d)\s*[×x]\s*(?=\d)/g, '$1かける')
+      .replace(/&/g, 'アンド').replace(/≧|≥/g, '以上').replace(/≦|≤/g, '以下')
+      .replace(/[…‥]+|\.{3,}|・{2,}/g, '、').replace(/[―—─]{1,}/g, '、').replace(/[■□◆◇●○▲△▼▽★☆♪]/g, '')
+      .replace(/、{2,}/g, '、').replace(/、(?=[。！？!?」』])/g, '').replace(/^[、\s]+/, '');
+    return t.trim();
+  }
+  return {body, paragraphs, sentences, join, chapters, speakable, split, isV, HEAD};
+})();
+
+
+const MANIFEST={"pdf":{"parts":1,"size":537769,"sha256":"522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42"},"pdfworker":{"parts":1,"size":1327740,"sha256":"3e3d42ecbb5f34083e887c5621edd245607f102d0fbc6bed368b2ea8d0a7ff3e"},"pdfdata":{"parts":1,"size":2398885,"sha256":"39461b71087ff71dc116d4592702c21600fc4b8e13e1b95591d260c3e3903e5f"},"ort":{"parts":1,"size":77218,"sha256":"e38f7ced1dfb7f22b41fb8d36d4096db7200731dddea16dc898496b94969e813"},"ortwasm":{"parts":5,"size":14848852,"sha256":"4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"},"ocr":{"parts":1,"size":31691,"sha256":"2101d44c4c024599d6b8ddd2d270cae4dad80bbd227117ee5d2aeba6530bc291"},"charset":{"parts":1,"size":49748,"sha256":"65792fc82672346886359ac9ce88ec751d0a74169352c8383dcc01eda09d2af4"},"layout":{"parts":12,"size":40280965,"sha256":"f9a41c8453dd687f370bee199fd6d47ecf583cc14f1d839a0b416db39b356e8c"},"rec50":{"parts":11,"size":37808553,"sha256":"d3dd9e7733aeff5c9f50687c7da6e8d01915a0bf07cfbefe1d9ac58241c61471"},"rec100":{"parts":13,"size":42588187,"sha256":"06462b0dbd5b0b8508545c8c3d485cf20dbf4ffa652fe145e69c9e7457080602"},"tts":{"parts":1,"size":20530,"sha256":"2deb562a5967b6e0b2da4dec009b7739de46bd3cb850e58b40d3908bc6c6bb62"},"lamejs":{"parts":1,"size":169114,"sha256":"0be202ec162aa3042d5c5c4e6288ad326cff8cec7312c2894a0a91ad2f9aeda1"},"enc":{"parts":1,"size":2418,"sha256":"92b20b2f7cdba6a3923c5fdd8f158dc2ac62620c5aca630ca9a616db3b74e5b3"},"ttsjs_relaxed":{"parts":1,"size":15341,"sha256":"9645073aa70d25f7976d6a08fd1effcc166a97617dfb71b9a8c5cbd3deee9fd3"},"ttswasm_relaxed":{"parts":1,"size":184218,"sha256":"55d4159cd0e62c50001d48c374b036be6c10dc374607c2ad58e79623bdf7a5d0"},"yomijs_relaxed":{"parts":1,"size":18645,"sha256":"b5c7aab6ad2aeb3ca10ac7ac59b5e8c2a50223c2d58aa2f556be0a233e105bc9"},"yomiwasm_relaxed":{"parts":1,"size":246814,"sha256":"927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9"},"ttsjs_simd":{"parts":1,"size":15341,"sha256":"9645073aa70d25f7976d6a08fd1effcc166a97617dfb71b9a8c5cbd3deee9fd3"},"ttswasm_simd":{"parts":1,"size":182606,"sha256":"25cd8696cee0b0026e3761b4b18715c76c825b16412bb841ea082f0504cc37fe"},"yomijs_simd":{"parts":1,"size":18645,"sha256":"b5c7aab6ad2aeb3ca10ac7ac59b5e8c2a50223c2d58aa2f556be0a233e105bc9"},"yomiwasm_simd":{"parts":1,"size":245292,"sha256":"3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f"},"voice":{"parts":2,"size":5050656,"sha256":"38b778d93e4defa6567f4ecf976be129b7e39ae456b16996d4a2fe670a248b66"},"yomi":{"parts":4,"size":11232544,"sha256":"340682bf27f951d72f36e963c93589c1267a05eaee698f82f9c539dc345feebc"},"words":{"parts":1,"size":193974,"sha256":"81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"}};
+const $ = id => document.getElementById(id), esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const toast = (m, ms = 5000) => { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, ms); };
+
+/* ───── 同梱データの読み込み ───── */
+// 部品は最初に一度だけダウンロードし、ハッシュ値を照合して端末内（Cache）に保存する
+const partUrl = (n, k) => `lib/${n}.${k}.bin?v=${MANIFEST[n].sha256.slice(0, 16)}`;
+const libCache = () => caches.open('yomiage-lib');
+const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+const unb64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+async function asset(name, onp) {
+  const m = MANIFEST[name], out = new Uint8Array(m.size), c = await libCache(); let at = 0;
+  for (let k = 0; k < m.parts; k++) { const r = await c.match(partUrl(name, k)); if (!r) throw new Error('部品が見つかりません。アプリを開き直し、もう一度保存してください。'); const b = new Uint8Array(await r.arrayBuffer()); out.set(b, at); at += b.length; onp?.(b.length); }
+  return out;
+}
+const text = async n => new TextDecoder().decode(await asset(n));
+const jsUrl = (...src) => URL.createObjectURL(new Blob(src, {type: 'text/javascript'}));
+const Setup = {
+  total: Object.values(MANIFEST).reduce((n, m) => n + m.size, 0),
+  // 使う部品だけを残し、足りないものを数える
+  async missing() {
+    const c = await libCache(), want = new Map(); for (const n in MANIFEST) for (let k = 0; k < MANIFEST[n].parts; k++) want.set(new URL(partUrl(n, k), location).href, n);
+    const have = new Set((await c.keys()).map(r => r.url)); for (const u of have) if (!want.has(u)) await c.delete(u);
+    return [...new Set([...want].filter(([u]) => !have.has(u)).map(([, n]) => n))];
+  },
+  async run(onp) {
+    const c = await libCache(), need = await this.missing(); let got = this.total - need.reduce((n, k) => n + MANIFEST[k].size, 0);
+    for (const n of need) {
+      const m = MANIFEST[n], bufs = [];
+      for (let k = 0; k < m.parts; k++) {
+        const r = await fetch(partUrl(n, k), {cache: 'no-store'}); if (!r.ok) throw new Error(`部品をダウンロードできません（${n} / ${r.status}）`);
+        const b = await r.arrayBuffer(); bufs.push(b); onp((got += b.byteLength) / this.total);
+      }
+      if (await hex(await new Blob(bufs).arrayBuffer()) !== m.sha256) throw new Error(`部品「${n}」が壊れているか、改変されています。`);
+      for (const [k, b] of bufs.entries()) await c.put(partUrl(n, k), new Response(b));
+    }
+  },
+};
+// 番号付きで往復するワーカー呼び出し
+function rpc(url) {
+  const w = new Worker(url), q = new Map(); let n = 0;
+  w.onmessage = ({data: m}) => { const r = q.get(m.id); if (!r) return; q.delete(m.id); m.error ? r[1](new Error(m.error)) : r[0](m.ok); };
+  w.onerror = e => { for (const [, r] of q) r[1](new Error(e.message || 'ワーカーが停止しました')); q.clear(); };
+  return (msg, tr = []) => new Promise((ok, ng) => { q.set(++n, [ok, ng]); w.postMessage({...msg, id: n}, tr); });
+}
+
+/* ───── このブラウザ内への保存 ───── */
+const DB = {
+  db: null,
+  open() { return this.p ??= new Promise(ok => { try { const r = indexedDB.open('pdf-yomiage', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(this.db = r.result); r.onerror = () => ok(null); } catch { ok(null); } }); },
+  async run(mode, f) { if (!await this.open()) return; return new Promise(ok => { try { const t = this.db.transaction('kv', mode), r = f(t.objectStore('kv')); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => ok(); } catch { ok(); } }); },
+  get(k) { return this.run('readonly', s => s.get(k)); },
+  set(k, v) { return cfg.save || k === 'cfg' ? this.run('readwrite', s => s.put(v, k)) : null; },
+  clear() { return this.run('readwrite', s => s.clear()); },
+};
+const DEF = {speed: 1, voice: 0, pitch: 0, body: 0, range: 1, gap: .3, fmt: 'mp3-64', dic: [], save: true, workers: Math.max(1, Math.min(3, (navigator.hardwareConcurrency >> 2) || 1, (navigator.deviceMemory ?? 8) >> 2)), skipNote: true, skipCaption: false, skipTable: true, skipRef: true};
+let cfg = {...DEF}; const saveCfg = () => DB.set('cfg', cfg);
+
+/* ───── PDF ───── */
+let pdfjs, pdfWorker, doc = null;   // doc: {pdf, key, name, n, pages:Map, edits, chapters, rot, cur, gen}
+let gen = 0;
+async function bootPdf() {
+  const [a, b, d] = await Promise.all([asset('pdf'), asset('pdfworker'), text('pdfdata')]); const files = JSON.parse(d);
+  pdfjs = await import(jsUrl(a)); const wurl = jsUrl(b);
+  bootPdf.opts = {isEvalSupported: false, useWorkerFetch: false, disableAutoFetch: true, disableStream: true, rangeChunkSize: 1 << 20, stopAtErrors: false,
+    BinaryDataFactory: class { async fetch({filename}) { const f = files[filename]; if (!f) throw new Error('PDF用データがありません: ' + filename); return unb64(f); } }};
+  bootPdf.worker = () => new Worker(wurl);
+}
+async function fileKey(f) {
+  const h = await crypto.subtle.digest('SHA-256', await new Blob([f.slice(0, 1 << 18), f.slice(-(1 << 18)), String(f.size)]).arrayBuffer());
+  return [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function openPdf(f) {
+  if (!f) return;
+  if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return toast('PDFファイルを選んでください。');
+  if (Player.seg?.live !== false) Player.stop(); Export.cancel(); $('drop').querySelector('p').textContent = `${f.name} を開いています`;
+  try {
+    await ready.pdf; const key = await fileKey(f);
+    // 300MBを一度に読み込まず、必要な部分だけをファイルから取り出す
+    const range = new pdfjs.PDFDataRangeTransport(f.size, null);
+    range.requestDataRange = (a, b) => f.slice(a, b).arrayBuffer().then(d => range.onDataRange(a, new Uint8Array(d)));
+    const port = bootPdf.worker(), worker = pdfjs.PDFWorker.create({port});
+    const task = pdfjs.getDocument({...bootPdf.opts, range, worker}); task.onPassword = askPass;
+    const pdf = await task.promise.catch(e => { worker.destroy(); port.terminate(); throw e; }), saved = await DB.get('doc:' + key) ?? {};
+    if (doc) { doc.pdf.loadingTask.destroy(); doc.port.terminate(); }
+    gen++; OCR.reset();
+    doc = {pdf, port, key, name: f.name.replace(/\.pdf$/i, ''), n: pdf.numPages, pages: new Map(), edits: saved.edits ?? {}, chapters: saved.chapters ?? null, rot: saved.rot ?? 0, cur: Math.min(saved.cur ?? 1, pdf.numPages), pos: saved.pos ?? null, gen};
+    $('fname').textContent = `${f.name}`; document.title = doc.name + ' - PDF読み上げ';
+    $('start').hidden = $('brand').hidden = true; $('main').hidden = $('open').hidden = false; ui(); tab('text'); Shelf.add(f, key, doc.n); Shelf.draw(); $('ptotal').textContent = `/ ${doc.n}`; $('pno').max = doc.n;
+    if (!doc.chapters) doc.chapters = await outline(pdf);
+    Chap.draw(); await show(doc.cur, true); saveDoc();
+    if (saved.pos) toast(`前回は${saved.pos.page}ページまで読みました。`);
+    startEngines();
+  } catch (e) {
+    if (e?.name !== 'PasswordException' && e?.message !== 'cancel') { console.error(e); toast(e?.name === 'InvalidPDFException' ? 'PDFとして読み取れませんでした。ファイルが壊れている可能性があります。' : 'PDFを開けませんでした: ' + (e?.message ?? e), 9000); }
+    $('drop').querySelector('p').textContent = '別のPDFを選んでください。';
+  }
+}
+function askPass(done, why) {
+  $('pass').value = ''; $('passerr').textContent = why === 2 ? 'パスワードが違います。' : ''; $('dpass').showModal();
+  $('passok').onclick = () => { $('dpass').close(); done($('pass').value); }; $('passno').onclick = $('dpass').oncancel = () => { $('dpass').close(); done(new Error('cancel')); };
+}
+// PDFのしおり（目次）があれば、最上位の項目を章として使う
+async function outline(pdf) {
+  const top = await pdf.getOutline().catch(() => null); if (!top) return [];
+  const list = top.length === 1 && top[0].items?.length > 1 ? top[0].items : top, out = [];
+  for (const o of list) try { const d = typeof o.dest === 'string' ? await pdf.getDestination(o.dest) : o.dest; if (d) out.push({page: await pdf.getPageIndex(d[0]) + 1, line: 0, title: o.title.trim(), on: true}); } catch {}
+  return out.sort((a, b) => a.page - b.page);
+}
+const saveDoc = () => { clearTimeout(saveDoc.t); saveDoc.t = setTimeout(() => doc && DB.set('doc:' + doc.key, {edits: doc.edits, chapters: doc.chapters, rot: doc.rot, cur: doc.cur, pos: doc.pos}), 400); };
+async function render(no, fit) {
+  const p = await doc.pdf.getPage(no), rotation = (p.rotate + doc.rot) % 360, v = p.getViewport({scale: 1, rotation}), vp = p.getViewport({scale: fit(v), rotation});
+  const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const g = c.getContext('2d', {willReadFrequently: true}); await p.render({canvas: c, canvasContext: g, viewport: vp, background: '#fff'}).promise; p.cleanup();
+  return c;
+}
+
+/* ───── 文字認識（複数ワーカーで並列） ───── */
+const OCR = {
+  pool: [], jobs: new Map(), active: 0,
+  reset() { for (const j of this.jobs.values()) j.ng(new Error('cancel')); this.jobs.clear(); },
+  async boot(onp) {
+    const names = ['ocr', 'charset', 'ort', 'ortwasm', 'layout', 'rec50', 'rec100'], total = names.reduce((n, k) => n + MANIFEST[k].size, 0); let got = 0;
+    const [code, cs, ort, wasm, ...mods] = await Promise.all(names.map(k => asset(k, n => onp(`文字認識の準備中 ${Math.round((got += n) / total * 100)}%`))));
+    const url = jsUrl(ort, code), charset = JSON.parse(new TextDecoder().decode(cs));
+    const start = () => new Promise((ok, ng) => {
+      const w = new Worker(url); w.onerror = e => ng(new Error(e.message || '文字認識を開始できません'));
+      w.onmessage = ({data}) => { if (data.type === 'ready') { w.onmessage = null; w.onerror = null; this.pool.push(w); ok(); this.pump(); } else ng(new Error(data.message)); };
+      w.postMessage({type: 'init', wasm, charset, models: {layout: mods[0], rec50: mods[1], rec100: mods[2]}}, [wasm.buffer, ...mods.map(m => m.buffer)]);
+    });
+    await start(); this.up = true;
+    // 2つ目以降は、最初のページの認識を待たせないよう後から足す。メモリ不足なら1つのまま続ける
+    (async () => { for (let i = 1; i < cfg.workers; i++) await start().catch(e => console.warn(e)); })();
+  },
+  // prio が小さいほど先に認識する
+  get(no, prio = 5) {
+    if (doc.pages.has(no)) return Promise.resolve(doc.pages.get(no));
+    let j = this.jobs.get(no);
+    if (!j) { j = {no, prio}; j.p = new Promise((ok, ng) => { j.ok = ok; j.ng = ng; }); j.p.catch(() => {}); this.jobs.set(no, j); this.load(j); }
+    j.prio = Math.min(j.prio, prio); return j.p;
+  },
+  async load(j) {
+    const d = doc, r = await DB.get(`p:${d.key}:${d.rot}:${j.no}`);
+    if (this.jobs.get(j.no) !== j) return;
+    if (r) this.finish(j, d, r, true); else { j.ready = true; this.pump(); }
+  },
+  finish(j, d, r, cached) {
+    if (this.jobs.get(j.no) === j) this.jobs.delete(j.no);
+    if (doc !== d) return; d.pages.set(j.no, r); if (!cached) DB.set(`p:${d.key}:${d.rot}:${j.no}`, r); j.ok(r); drawText(j.no);
+  },
+  pump() {
+    while (this.pool.length) {
+      const j = [...this.jobs.values()].filter(j => j.ready && !j.run).sort((a, b) => a.prio - b.prio || a.no - b.no)[0]; if (!j) return;
+      j.run = true; this.work(this.pool.shift(), j);
+    }
+  },
+  async work(w, j) {
+    const d = doc, rot = doc.rot;
+    try {
+      const c = await render(j.no, v => (v.width > v.height ? 4400 : 3400) / Math.max(v.width, v.height)), im = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+      c.width = c.height = 0;
+      const r = await new Promise((ok, ng) => { w.onmessage = ({data}) => data.type === 'page' ? ok(data.result) : ng(new Error(data.message)); w.onerror = e => ng(new Error(e.message)); w.postMessage({type: 'page', id: j.no, w: im.width, h: im.height, buf: im.data.buffer}, [im.data.buffer]); });
+      if (doc === d && d.rot === rot) this.finish(j, d, r);
+    } catch (e) {
+      if (this.jobs.get(j.no) === j) { this.jobs.delete(j.no); console.error(j.no, e); j.ng(new Error(`${j.no}ページを認識できませんでした（${e.message}）`)); }
+    }
+    w.onmessage = w.onerror = null; this.pool.push(w); this.pump();
+  },
+};
+
+/* ───── 文の取り出し（修正・ページまたぎを反映） ───── */
+const ekey = (p, s) => `${p}:${s.spans[0].i}:${s.spans[0].a.toFixed(2)}`;
+function sents(no) {
+  const page = doc.pages.get(no); if (!page) return null;
+  return T.sentences(page, no, cfg).map(s => { const k = ekey(no, s), e = doc.edits[k]; return e === undefined ? {...s, key: k} : {...s, key: k, orig: s.text, text: e, edited: true}; });
+}
+async function sentsOf(no, prio) { await OCR.get(no, prio); return sents(no); }
+// 位置 {page, idx} の文と、その次の位置を返す。文書の終わり（または until）なら null
+async function fetchSent(pos, until, prio = 1) {
+  let {page, idx, skip} = pos;
+  while (page <= doc.n) {
+    if (until && page > until.page) return null;
+    let L; try { L = await sentsOf(page, prio); } catch (e) { if (e.message === 'cancel') throw e; toast(e.message + '。次のページへ進みます。'); page++; idx = 0; skip = false; continue; }
+    if (skip) { idx = 1; skip = false; }
+    if (idx >= L.length) { page++; idx = 0; continue; }
+    let s = L[idx], nx = {page, idx: idx + 1};
+    if (until && page === until.page && s.spans[0].i >= until.line) return null;
+    if (s.open && idx === L.length - 1 && page < doc.n && !(until && page + 1 > until.page)) {
+      const M = await sentsOf(page + 1, prio).catch(e => { if (e.message === 'cancel') throw e; return null; }), j = M && T.join(L, M);
+      if (j && !(until && page + 1 === until.page && M[0].spans[0].i >= until.line)) { s = {...j, key: s.key}; nx = {page: page + 1, idx: 0, skip: true}; }
+    }
+    if (!s.text.trim()) { ({page, idx, skip} = nx); continue; }
+    return {s, pos: {page, idx}, next: nx};
+  }
+  return null;
+}
+
+/* ───── 音声合成 ───── */
+const TTS = {
+  q: [], busy: false,
+  async boot() {
+    const relaxed = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 15, 1, 13, 0, 65, 1, 253, 15, 65, 2, 253, 15, 253, 128, 2, 11])), b = relaxed ? 'relaxed' : 'simd';
+    const [code, tj, yj, tw, yw, voice, yomi, words] = await Promise.all(['tts', 'ttsjs_' + b, 'yomijs_' + b, 'ttswasm_' + b, 'yomiwasm_' + b, 'voice', 'yomi', 'words'].map(k => asset(k)));
+    this.call = rpc(jsUrl(tj, yj, code));
+    const r = await this.call({type: 'init', ttsWasm: tw, yomiWasm: yw, ttsModel: voice, yomiModel: yomi, words: new TextDecoder().decode(words)});
+    this.rate = r.rate; this.voices = r.voices; this.up = true;
+  },
+  opt: () => ({speed: cfg.speed, voice: cfg.voice, pitch: cfg.pitch, body: cfg.body, range: cfg.range, words: cfg.dic.filter(d => d.w && d.r && !d.err).map(d => [d.w.normalize('NFKC'), d.r])}),
+  // 再生（prio 0）を、ファイル出力（prio 1）より先に処理する
+  say(t, prio = 0, opt = this.opt()) { return new Promise((ok, ng) => { this.q.push({t, prio, opt, ok, ng}); this.pump(); }); },
+  async pump() {
+    if (this.busy) return; this.busy = true;
+    while (this.q.length) { const k = this.q.findIndex(j => j.prio === 0), [j] = this.q.splice(Math.max(0, k), 1); await this.call({type: 'say', text: j.t, opt: j.opt}).then(j.ok, j.ng); }
+    this.busy = false;
+  },
+  // 1文分の音声。読めない文（記号だけなど）は無音にする
+  async sentence(s, prio, opt) {
+    let t = T.speakable(s.text, cfg); if (s.title) t = t.replace(/^(\s*(?:第\s*[0-9一二三四五六七八九十百〇零]+\s*[章部編篇話回講]|[序終]章|\d+(?:\.\d+)*\.?))\s*(?=[^\s\d.])/, '$1、');
+    if (!/[\p{L}\p{N}]/u.test(t)) return new Float32Array(0);
+    try { return await this.say(t, prio, opt); } catch (e) { console.warn('読み上げできない文:', t, e.message); return new Float32Array(0); }
+  },
+  gap: (s, sp = cfg.speed) => (cfg.gap + (s.title ? .6 : s.para ? .3 : 0)) / Math.sqrt(sp),
+};
+
+/* ───── 再生 ───── */
+// iOS では Web Audio が画面消灯で止まるため、すべて <audio> 要素で鳴らす。
+//  その場で読む: 文を数十秒ずつ WAV にまとめ、続けて鳴らす
+//  作った音声  : 1本の MP3 を鳴らす（消灯中に次のファイルへ進めない iOS の制限を避ける）
+function wavUrl(chunks, rate) {
+  const n = chunks.reduce((a, c) => a + c.length, 0), b = new ArrayBuffer(44 + n * 2), v = new DataView(b), p = new Int16Array(b, 44), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+  let at = 0; for (const c of chunks) { for (let i = 0; i < c.length; i++) p[at + i] = Math.max(-1, Math.min(1, c[i])) * 32767; at += c.length; }
+  return URL.createObjectURL(new Blob([b], {type: 'audio/wav'}));
+}
+const mmss = t => { t = Math.max(0, t | 0); const h = t / 3600 | 0, m = (t / 60 | 0) % 60, s = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`; };
+const Player = {
+  on: false, paused: false, run: 0, q: [], seg: null, follow: true,
+  mk() {
+    const e = this.el = new Audio(); e.preload = 'auto'; e.preservesPitch = true;
+    e.onended = () => { if (e === this.el && this.on && this.seg) this.advance(); };
+    e.onpause = () => { if (e === this.el && this.on && this.seg && !e.ended && !this.sw && !this.paused) { this.paused = true; ui(); } }; // 電話などによる中断
+    e.onplay = () => { if (e === this.el && this.on && this.paused) { this.paused = false; ui(); } };
+    e.onerror = () => { if (e === this.el && this.on && this.seg) { console.error('audio', e.error?.message); toast('音声を再生できませんでした。アプリを終了し、開き直してください。', 9000); this.halt(); } };
+  },
+  // ボタンを押した瞬間に無音を鳴らし、以後の再生を iOS に許可してもらう
+  unlock() { this.mk(); this.sil ??= wavUrl([new Float32Array(2400)], 24000); this.sw = true; this.el.src = this.sil; this.el.play().catch(() => {}); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} },
+  load(seg, at = 0) {
+    if (this.seg?.url && this.seg !== seg) URL.revokeObjectURL(this.seg.url);
+    this.seg = seg; this.wait = false; const e = this.el, run = this.run; this.sw = true; e.src = seg.url;
+    if (at) e.addEventListener('loadedmetadata', () => { e.currentTime = at; }, {once: true});
+    e.defaultPlaybackRate = e.playbackRate = seg.live ? 1 : cfg.speed;
+    if (this.paused) { this.sw = false; return; }
+    e.play().then(() => { this.sw = false; this.session(); }, x => { this.sw = false; if (run !== this.run || x.name === 'AbortError') return; this.paused = true; ui(); status('「続きから」を押すと再生します'); });
+  },
+  advance() {
+    if (!this.seg.live) { const m = this.seg.meta; try { localStorage.removeItem('tp:' + m.id); } catch {} this.halt(); status('最後まで聞き終えました', m.title); return; }
+    const n = this.q.shift(); if (n) return this.load(n);
+    if (this.done) { this.halt(); this.at = null; status('最後まで読み終えました'); } else { this.wait = true; status('続きを準備しています'); }
+  },
+  ahead() { return this.q.reduce((n, s) => n + s.dur, 0) + (this.seg && !this.wait ? this.seg.dur - this.el.currentTime : 0); },
+  async start(pos) {
+    if (!doc) return; if (Export.busy) return toast('音声の作成中です。終わるか、中止してから再生してください。');
+    this.halt(); const run = this.run; this.unlock(); this.on = true; this.follow = true; this.done = false; this.wait = true; this.at = pos; if (!engines) startEngines(); ui();
+    status(TTS.up && OCR.up ? '読み上げを準備しています' : '初回の準備をしています'); awake(true);
+    let cur = pos, acc = [], tl = [], t = 0;
+    const flush = () => { if (!acc.length) return; const s = {live: true, url: wavUrl(acc, TTS.rate), tl, dur: t}; acc = []; tl = []; t = 0; if (this.wait) this.load(s); else this.q.push(s); };
+    try {
+      await engines;
+      while (run === this.run) {
+        // 次のページの認識を待つ前に、手元にある分を鳴らす
+        if (acc.length && this.ahead() < 8 && (cur.page > doc.n || !doc.pages.has(cur.page))) flush();
+        const f = await fetchSent(cur); if (run !== this.run) return; if (!f) break;
+        for (const k of [1, 2, 3]) if (f.pos.page + k <= doc.n) OCR.get(f.pos.page + k, 2 + k).catch(() => {});
+        const a = await TTS.sentence(f.s, 0); if (run !== this.run) return; cur = f.next; if (!a.length) continue;
+        const g = new Float32Array(a.length + Math.round(TTS.gap(f.s) * TTS.rate)); g.set(a); acc.push(g); tl.push({t, end: t + a.length / TTS.rate, f}); t += g.length / TTS.rate;
+        if (this.wait || t > 45) flush();
+        while (run === this.run && this.ahead() > 300) await new Promise(r => setTimeout(r, 800));
+      }
+      if (run !== this.run) return; flush(); this.done = true; if (this.wait) this.advance2();
+    } catch (e) { if (run === this.run) { this.halt(); if (e.message !== 'cancel') { console.error(e); status('読み上げを開始できませんでした'); toast(e.message, 10000); } } }
+  },
+  advance2() { if (!this.q.length) { this.halt(); this.at = null; status('読み上げる文字がありませんでした'); } },
+  async track(m) {
+    this.halt(); const run = this.run; this.unlock(); this.on = true; ui(); status('音声を開いています', m.title); $('bar').hidden = false;
+    const b = await DB.get('t:' + m.id); if (run !== this.run) return; if (!b) { this.halt(); return toast('音声が見つかりません。作り直してください。'); }
+    let at = 0; try { at = +localStorage.getItem('tp:' + m.id) || 0; } catch {}
+    // 保存領域の Blob を直接鳴らすと途切れることがあるため、メモリに写してから使う
+    this.load({live: false, url: URL.createObjectURL(new Blob([await b.blob.arrayBuffer()], {type: 'audio/mpeg'})), tl: b.tl, dur: m.sec, meta: m}, at > m.sec - 5 ? 0 : at); this.follow = true; ui();
+  },
+  tick() {
+    const s = this.seg; if (!this.on || !s || this.sw) return; const now = this.el.currentTime; let a = 0, b = s.tl.length - 1; while (a < b) { const m = (a + b + 1) >> 1; s.tl[m].t <= now + .02 ? a = m : b = m - 1; } const it = s.tl[a];
+    if (it && this.cur !== it) {
+      this.cur = it; const p = it.f.pos.page;
+      if (s.live) { this.at = it.f.pos; doc.pos = {...it.f.pos}; saveDoc(); status(it.f.s.text, `${p}ページ`); } else status(it.f.s.text, `${s.meta.chaps.findLast(c => c.t <= now + .5)?.title ?? s.meta.title}・${p}ページ`);
+      if (doc && (s.live || doc.key === s.meta.key)) { if (this.follow && doc.cur !== p) show(p); else mark(); }
+    }
+    if (!s.live) { if (!this.drag) { $('seek').value = now; $('seekv').textContent = mmss(now); } if (Math.abs(now - (this.sv ?? -99)) > 5) { this.sv = now; try { localStorage.setItem('tp:' + s.meta.id, now | 0); } catch {} try { navigator.mediaSession.setPositionState({duration: s.dur, position: Math.min(now, s.dur), playbackRate: this.el.playbackRate}); } catch {} } }
+  },
+  halt() { this.run++; this.on = this.paused = this.wait = false; if (this.el) { this.sw = true; this.el.pause(); this.el.removeAttribute('src'); } if (this.seg) URL.revokeObjectURL(this.seg.url); for (const s of this.q) URL.revokeObjectURL(s.url); this.q = []; this.seg = null; this.cur = null; if (!Export.busy) awake(false); ui(); mark(); },
+  stop() { this.halt(); this.at = null; },
+  toggle() {
+    if (this.on && !this.paused) { this.paused = true; this.el.pause(); } else if (this.on) { this.paused = false; this.follow = true; if (this.wait) { const n = this.q.shift(); if (n) this.load(n); } else this.el.play().catch(() => { this.paused = true; ui(); toast('再生できませんでした。アプリを終了し、開き直してください。', 9000); }); } else if (doc) this.start(this.at ?? {page: doc.cur, idx: 0});
+    ui();
+  },
+  // 作った音声では、章の先頭へ移動する。その場の読み上げでは、文を移動する
+  async step(d) {
+    const s = this.seg; if (s && !s.live) { const c = s.meta.chaps, now = this.el.currentTime; if (c.length < 2) this.el.currentTime = Math.max(0, Math.min(s.dur - 1, now + d * 15)); else { const i = c.findLastIndex(x => x.t <= now + .5); const j = d > 0 ? i + 1 : now - c[i].t > 4 ? i : i - 1; if (c[j]) this.el.currentTime = c[j].t; else if (d < 0) this.el.currentTime = 0; } return; }
+    if (!doc) return; if (s && this.cur) { const i = s.tl.indexOf(this.cur) + d; if (s.tl[i]) { this.el.currentTime = s.tl[i].t + .001; return; } }
+    const p = this.at ?? {page: doc.cur, idx: 0}; if (d > 0) return this.start(this.cur?.f.next ?? {page: p.page, idx: p.idx + 1});
+    let {page, idx} = p; idx--; if (idx < 0 && page > 1) { page--; idx = Math.max(0, (sents(page)?.length ?? 1) - 1); } this.start({page, idx: Math.max(0, idx)});
+  },
+  retune(k) { if (!this.on) return; if (this.seg && !this.seg.live) { if (k === 'speed') this.el.playbackRate = this.el.defaultPlaybackRate = cfg.speed; return; } clearTimeout(this.rt); this.rt = setTimeout(() => { if (!this.on) return; if (this.paused) { const a = this.at; this.halt(); this.at = a; } else this.start(this.at); }, 450); },
+  session() {
+    const S = navigator.mediaSession; if (!S) return; const m = this.seg?.meta;
+    try { S.metadata = new MediaMetadata({title: m?.title ?? doc?.name ?? 'PDF読み上げ', artist: 'PDF読み上げ', artwork: [{src: new URL('icon-512.png', location).href, sizes: '512x512', type: 'image/png'}]}); } catch {}
+    const set = (a, f) => { try { S.setActionHandler(a, f); } catch {} }, many = m && m.chaps.length > 1;
+    set('play', () => { if (this.paused) this.toggle(); }); set('pause', () => { if (this.on && !this.paused) this.toggle(); });
+    set('previoustrack', !m || many ? () => this.step(-1) : null); set('nexttrack', !m || many ? () => this.step(1) : null);
+    set('seekbackward', m && !many ? () => this.step(-1) : null); set('seekforward', m && !many ? () => this.step(1) : null); set('seekto', m ? d => { this.el.currentTime = d.seekTime; } : null);
+  },
+};
+setInterval(() => Player.tick(), 150);
+// 作業中や読み上げ中に、画面が自動で消えないようにする（作った音声の再生中は消してよい）
+let lock = null; async function awake(on) { awake.on = on; try { if (on && !lock) { lock = await navigator.wakeLock?.request('screen'); lock?.addEventListener('release', () => lock = null); if (!awake.on) { lock?.release(); } } else if (!on) { await lock?.release(); lock = null; } } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && awake.on) awake(true); });
+const status = (m, sub = '') => { $('now').textContent = m; $('sub').textContent = sub; };
+const ui = () => {
+  const tr = Player.on && Player.seg && !Player.seg.live; $('play').textContent = Player.on && !Player.paused ? '一時停止' : Player.on ? '続きから' : '再生';
+  $('skl').hidden = !tr; if (tr) $('seek').max = Player.seg.dur; const many = tr && Player.seg.meta.chaps.length > 1; $('prev').textContent = tr ? (many ? '前の章' : '15秒戻る') : '前の文'; $('next').textContent = tr ? (many ? '次の章' : '15秒進む') : '次の文';
+  $('play').disabled = !Player.on && !doc; $('bar').hidden = !doc && !Player.on;
+};
+
+/* ───── ページと本文の表示 ───── */
+let showRun = 0;
+async function show(no, force) {
+  no = Math.max(1, Math.min(doc.n, no | 0 || 1)); if (no === doc.cur && !force) return; const run = ++showRun, d = doc;
+  doc.cur = no; $('pno').value = no; $('pp').disabled = no <= 1; $('np').disabled = no >= doc.n; $('ov').innerHTML = ''; drawText(no); saveDoc();
+  if (engines) OCR.get(no, 0).catch(e => e.message !== 'cancel' && toast(e.message));
+  const box = $('view'), dpr = Math.min(2, devicePixelRatio || 1), W = Math.max(200, box.clientWidth - 28), H = Math.max(200, box.clientHeight - 28);
+  if (!box.clientWidth) return; // 画像を表示していないときは描かない
+  try {
+    const c = await render(no, v => dpr * (box.clientWidth - 20) / v.width); if (run !== showRun || doc !== d) return;
+    const cv = $('cv'); cv.width = c.width; cv.height = c.height; cv.style.width = c.width / dpr + 'px'; cv.style.height = c.height / dpr + 'px'; cv.getContext('2d').drawImage(c, 0, 0); c.width = 0; if (!Player.on) box.scrollTop = 0;
+  } catch (e) { if (run === showRun && doc === d) toast('ページを表示できません: ' + e.message); }
+}
+function drawText(no) {
+  if (no !== doc?.cur) return; const L = sents(no), el = $('text');
+  if (!L) { el.innerHTML = '<p class="note">このページの文字を認識しています。数秒から十数秒かかります。</p>'; return; }
+  if (!L.length) { el.innerHTML = '<p class="note">このページには、読み上げる文字が見つかりませんでした。</p>'; $('ov').innerHTML = ''; return; }
+  let h = '', open = false;
+  L.forEach((s, i) => { const sp = `<span data-i="${i}" tabindex="0" class="${s.edited ? 'ed' : ''}">${esc(s.text || '（読み飛ばし）')}</span>`; if (s.title) h += (open ? '</p>' : '') + `<h3>${sp}</h3>`, open = false; else { h += (open ? '' : '<p>') + sp; open = !s.para; if (s.para) h += '</p>'; } });
+  el.innerHTML = h + (open ? '</p>' : '') + '<p class="note">文を押すと、そこから読みます。</p>';
+  const pg = doc.pages.get(no), own = new Map(); L.forEach((s, i) => s.spans.forEach(x => own.has(x.i) || own.set(x.i, i)));
+  $('ov').setAttribute('viewBox', `0 0 ${pg.w} ${pg.h}`);
+  $('ov').innerHTML = pg.lines.map((l, i) => own.has(i) ? `<rect class="l" data-i="${own.get(i)}" x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}"/>` : '').join('') + '<g id="hl"></g>';
+  mark();
+}
+// 読んでいる文を、元の画像と本文の両方で示す
+function mark() {
+  document.querySelectorAll('#text .on').forEach(e => e.classList.remove('on')); const g = $('hl'); if (g) g.innerHTML = '';
+  const it = Player.cur; if (!it || !doc) return; const pg = doc.pages.get(doc.cur); if (!pg || !g) return;
+  const sp = it.f.s.spans.filter(x => x.page === doc.cur); if (!sp.length) return;
+  g.innerHTML = sp.map(({i, a, b}) => { const l = pg.lines[i], v = T.isV(l); return `<rect class="h" x="${v ? l.x : l.x + l.w * a}" y="${v ? l.y + l.h * a : l.y}" width="${v ? l.w : l.w * (b - a)}" height="${v ? l.h * (b - a) : l.h}"/>`; }).join('');
+  const e = document.querySelector(`#text [data-i="${it.f.pos.page === doc.cur ? it.f.pos.idx : 0}"]`); if (e) { e.classList.add('on'); if (Player.follow) e.scrollIntoView({block: 'nearest'}); }
+  if (Player.follow) g.firstChild?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+let editing = null;
+function edit(i) { const s = sents(doc.cur)[i]; editing = s; $('etext').value = s.text; $('dedit').showModal(); }
+function saveEdit(v) { if (v === null || v === (editing.orig ?? editing.text)) { if (v === null || editing.edited) delete doc.edits[editing.key]; } else doc.edits[editing.key] = v; $('dedit').close(); saveDoc(); drawText(doc.cur); if (Player.on && !Player.paused) Player.retune(); }
+
+/* ───── 章 ───── */
+const Chap = {
+  sort() { doc.chapters.sort((a, b) => a.page - b.page || a.line - b.line); },
+  ends: i => { const n = doc.chapters[i + 1]; return n ? {page: n.page, line: n.line} : null; },
+  draw() {
+    const C = doc.chapters;
+    $('chapnote').textContent = C.length ? '題名と開始ページは書き換えられます。章の終わりは、次の章の直前です。' : '章がまだありません。自動で探すか、開始ページを手で指定してください。章を作らない場合は、全ページを1本の音声にします。';
+    $('chaps').innerHTML = C.map((c, i) => { const e = this.ends(i), last = e ? (e.line > 0 && e.page >= c.page ? e.page : Math.max(c.page, e.page - 1)) : doc.n;
+      return `<div class="ch" data-i="${i}"><input type="checkbox" ${c.on !== false ? 'checked' : ''} aria-label="出力する"><input type="text" value="${esc(c.title)}" aria-label="章の題名"><input type="number" min="1" max="${doc.n}" value="${c.page}" aria-label="開始ページ"><button data-a="del">削除</button><small>${c.page}〜${last}ページ　<button data-a="go">ここから読む</button></small></div>`; }).join('');
+    $('export').textContent = C.length ? '選んだ章を音声にする' : '全ページを音声にする';
+  },
+  async detect() {
+    if (this.busy) { this.busy = false; return; }
+    if (doc.chapters.length && !confirmOnce('detect', '今の章は、見つかった章に置き換わります。続けるにはもう一度押してください。')) return;
+    const d = doc; this.busy = true; $('detect').textContent = '探すのをやめる'; startEngines();
+    try {
+      await engines; let done = 0; const t0 = Date.now(), had = d.pages.size;
+      const all = Array.from({length: d.n}, (_, i) => i + 1);
+      // 認識待ちを増やしすぎないよう、少しずつ進める
+      await Promise.all(Array.from({length: Math.max(2, cfg.workers + 1)}, async () => { while (all.length && this.busy && doc === d) { const no = all.shift(); await OCR.get(no, 8).catch(() => {}); done++; const el = (Date.now() - t0) / 1000, left = el / done * (d.n - done); $('chapnote').textContent = `${done} / ${d.n} ページを調べました${done > 4 ? `（残り約${left > 90 ? Math.ceil(left / 60) + '分' : Math.ceil(left) + '秒'}）` : ''}`; } }));
+      if (doc !== d) return; if (!this.busy) { this.draw(); return; }
+      const found = T.chapters(d.pages, cfg);
+      if (found.length) { d.chapters = found.map(c => ({page: c.page, line: c.line, title: c.title, on: true})); const f = d.chapters[0]; if (f.page > 1 || f.line > 0) d.chapters.unshift({page: 1, line: 0, title: '冒頭', on: false}); }
+      this.draw(); saveDoc(); toast(found.length ? `${found.length}個の章が見つかりました。題名とページを確認してください。` : '章の見出しは見つかりませんでした。開始ページを手で指定してください。', 7000);
+    } catch (e) { toast(e.message); } finally { this.busy = false; $('detect').textContent = '章を自動で探す'; }
+  },
+  add() { const C = doc.chapters, p = doc.cur; if (C.some(c => c.page === p && c.line === 0)) return toast('このページはすでに章の始まりです。'); const s = sents(p)?.[0]; if (!C.length && p > 1) C.push({page: 1, line: 0, title: '冒頭', on: false}); C.push({page: p, line: 0, title: s?.title ? s.text : `${p}ページから`, on: true}); this.sort(); this.draw(); saveDoc(); },
+};
+const armed = {}; function confirmOnce(k, m) { if (armed[k] > Date.now()) { armed[k] = 0; return true; } armed[k] = Date.now() + 6000; toast(m, 6000); return false; }
+async function startOf(c) { const L = await sentsOf(c.page, 0); return {page: c.page, idx: Math.max(0, L.findIndex(s => s.spans[0].i >= c.line))}; }
+
+/* ───── 画面を消して聞く音声 ───── */
+const Export = {
+  cancel() { this.run = (this.run ?? 0) + 1; },
+  async go() {
+    const d = doc, sel = d.chapters.length ? d.chapters.map((c, i) => ({c, end: Chap.ends(i)})).filter(x => x.c.on !== false) : [{c: {page: 1, line: 0, title: d.name}, end: null}];
+    if (!sel.length) return toast('音声にする章に印を付けてください。');
+    Player.stop(); this.busy = true; const run = this.run = (this.run ?? 0) + 1, live = () => run === this.run && doc === d, opt = {...TTS.opt(), speed: 1}, kbps = +cfg.fmt.split('-')[1] || 64, say = m => $('xstat').textContent = m;
+    $('export').disabled = true; $('stopx').hidden = $('xbar').hidden = false; $('xbar').value = 0; awake(true); startEngines(); let ok = false;
+    try {
+      say('準備しています'); await engines; this.enc ??= rpc(jsUrl(await asset('lamejs'), '\n', await asset('enc')));
+      const title = sel.length === 1 ? (d.chapters.length ? `${d.name}　${sel[0].c.title}` : d.name) : `${d.name}　${sel[0].c.title} 〜 ${sel.at(-1).c.title}`;
+      await this.enc({type: 'start', format: 'mp3', kbps, rate: TTS.rate, tag: {title, album: d.name, track: 1}}); let t = 0; const tl = [], chaps = [];
+      for (const [n, {c, end}] of sel.entries()) {
+        const last = end ? (end.line > 0 ? end.page : end.page - 1) : d.n, span = Math.max(1, last - c.page + 1); let f, pos = await startOf(c), first = true;
+        while (live() && (f = await fetchSent(pos, end, 6))) {
+          const p = f.pos.page; for (const k of [1, 2]) if (p + k <= last) OCR.get(p + k, 6 + k).catch(() => {});
+          say(`${c.title}　${p} / ${last}ページ（${n + 1} / ${sel.length}章）。画面を表示したままお待ちください。`); $('xbar').value = (n + (p - c.page) / span) / sel.length;
+          const a = await TTS.sentence(f.s, 1, opt); pos = f.next; if (!a.length) continue; if (first) { chaps.push({t, title: c.title}); first = false; }
+          tl.push({t, f: {pos: f.pos, s: {text: f.s.text, spans: f.s.spans}}}); const g = new Float32Array(a.length + Math.round(TTS.gap(f.s, 1) * TTS.rate)); g.set(a); t += g.length / TTS.rate; await this.enc({type: 'add', audio: g}, [g.buffer]);
+        }
+        if (!live()) return;
+      }
+      if (!tl.length) throw new Error('読み上げる文字が見つかりませんでした。');
+      const {blob, sec} = await this.enc({type: 'end'}), m = {id: `${d.key}-${Date.now()}`, key: d.key, title, chaps, sec, size: blob.size, at: Date.now()};
+      if (!await DB.run('readwrite', s => s.put({blob, tl}, 't:' + m.id))) throw new Error('端末に保存できませんでした。空き容量を確認してください。');
+      await Shelf.edit('tracks', a => [m, ...a]); ok = true; $('xbar').value = 1; say(`できました（${mmss(sec)}）。下の「再生」を押すと、画面を消しても聞けます。`);
+    } catch (e) { if (e.message !== 'cancel') { console.error(e); say('音声を作れませんでした: ' + e.message); ok = true; } }
+    finally { this.busy = false; awake(false); if (!ok) say('中止しました。認識済みのページは、次回は待たずに使えます。'); $('export').disabled = false; $('stopx').hidden = $('xbar').hidden = true; }
+  },
+};
+
+/* ───── 本棚 ───── */
+const Shelf = {
+  async list(k) { return await DB.get(k) ?? []; },
+  async edit(k, f) { const v = f(await this.list(k)); await DB.run('readwrite', s => s.put(v, k)); this.draw(); return v; },
+  async add(f, key, n) {
+    if (!cfg.save) return; const had = (await this.list('books')).some(b => b.key === key);
+    if (!had && !await DB.run('readwrite', s => s.put(f, 'b:' + key))) return toast('空き容量が足りないため、PDFを本棚に保存できませんでした。このまま読むことはできます。', 8000);
+    await this.edit('books', a => [{key, name: f.name, size: f.size, n, at: Date.now()}, ...a.filter(b => b.key !== key)]);
+  },
+  async open(key) { const b = (await this.list('books')).find(b => b.key === key), f = await DB.get('b:' + key); if (!f) return toast('PDFが見つかりません。もう一度「PDFを選ぶ」から開いてください。'); const g = new File([f], b.name, {type: 'application/pdf'}); await openPdf(g); },
+  async del(key) { if (!confirmOnce('b' + key, 'このPDFと認識結果を消します。続けるにはもう一度押してください。')) return; await DB.run('readwrite', s => { s.delete('doc:' + key); s.delete(IDBKeyRange.bound('p:' + key, 'p:' + key + '\uffff')); return s.delete('b:' + key); }); await this.edit('books', a => a.filter(b => b.key !== key)); },
+  async delTrack(id) { if (!confirmOnce('t' + id, 'この音声を消します。続けるにはもう一度押してください。')) return; if (Player.seg?.meta?.id === id) Player.stop(); await DB.run('readwrite', s => s.delete('t:' + id)); try { localStorage.removeItem('tp:' + id); } catch {} await this.edit('tracks', a => a.filter(t => t.id !== id)); },
+  async share(id) {
+    const m = (await this.list('tracks')).find(t => t.id === id), b = await DB.get('t:' + id); if (!b) return toast('音声が見つかりません。');
+    const name = m.title.replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) + '.mp3', f = new File([await b.blob.arrayBuffer()], name, {type: 'audio/mpeg'});
+    if (navigator.canShare?.({files: [f]})) { try { await navigator.share({files: [f]}); } catch (e) { if (e.name !== 'AbortError') toast('共有できませんでした。もう一度押してください。'); } }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
+  },
+  rowT: t => `<div class="item t" data-t="${esc(t.id)}"><b>${esc(t.title)}</b><small>${mmss(t.sec)}・${(t.size / 1048576).toFixed(1)}MB・${t.chaps.length}章</small><div class="a"><button class="pri" data-a="play">再生</button><button data-a="share">共有・保存</button><button data-a="delt">消す</button></div></div>`,
+  async draw() {
+    const [B, T] = [await this.list('books'), await this.list('tracks')];
+    $('shelf').innerHTML = (T.length ? '<h2>作った音声</h2>' + T.map(this.rowT).join('') : '') + (B.length ? '<h2>本棚</h2>' + B.map(b => `<div class="item" data-k="${b.key}"><b>${esc(b.name.replace(/\.pdf$/i, ''))}</b><small>${b.n}ページ・${(b.size / 1048576).toFixed(1)}MB</small><div class="a"><button data-a="open">開く</button><button data-a="del">消す</button></div></div>`).join('') : '');
+    $('tracks').innerHTML = T.filter(t => t.key === doc?.key).map(this.rowT).join('');
+  },
+  async click(e) { const a = e.target.dataset.a, r = e.target.closest('.item'); if (!a || !r) return; if (a === 'open') return this.open(r.dataset.k); if (a === 'del') return this.del(r.dataset.k); const id = r.dataset.t; if (a === 'share') return this.share(id); if (a === 'delt') return this.delTrack(id);
+    // 押した操作の中で無音を鳴らす必要があるため、一覧は画面から同期的に引けるようにしておく
+    if (Export.busy) return toast('音声の作成中です。終わってから再生してください。'); const m = this.cache?.find(t => t.id === id); if (m) Player.track(m); },
+};
+{ const d = Shelf.draw; Shelf.draw = async function () { this.cache = await this.list('tracks'); return d.call(this); }; }
+
+/* ───── 読み方の登録と設定 ───── */
+const VN = {yamato: 'ヤマト（低い声）', mio: 'ミオ（高い声）'};
+function drawDic() { $('dics').innerHTML = cfg.dic.map((d, i) => `<div class="dic" data-i="${i}"><input type="text" value="${esc(d.w)}" placeholder="語（例: 深津）" aria-label="語"><input type="text" value="${esc(d.r)}" placeholder="読み（例: フカツ）" aria-label="読み"><button>削除</button>${d.err ? `<small class="note" style="grid-column:1/-1">この読み方は使えません。カタカナで入力してください。</small>` : ''}</div>`).join(''); }
+const kana = s => s.normalize('NFKC').replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[’‘`]/g, "'").trim();
+const F = {speed: v => v.toFixed(2) + '倍', pitch: v => (v > 0 ? '+' : '') + v, body: v => v > 0 ? '太く ' + v : v < 0 ? '細く ' + -v : '標準', range: v => v.toFixed(1) + '倍', gap: v => v.toFixed(1) + '秒'};
+function drawCfg() { for (const k in F) { $(k).value = cfg[k]; $(k + 'v').textContent = F[k](cfg[k]); } $('fmt').value = cfg.fmt; for (const k of ['skipNote', 'skipCaption', 'skipTable', 'skipRef', 'save']) $('o-' + k).checked = cfg[k]; $('o-workers').value = cfg.workers; $('voice').value = cfg.voice; }
+
+/* ───── 起動 ───── */
+const ready = {}; let engines = null;
+function startEngines() {
+  if (engines) return; const st = m => { if (!Player.on) status(m); };
+  engines = TTS.boot().then(() => { $('voice').innerHTML = TTS.voices.map((v, i) => `<option value="${i}">${esc(VN[v] ?? v)}</option>`).join(''); $('voice').value = cfg.voice; return OCR.boot(st); });
+  engines.then(() => { if (!Player.on) status('文を押すか「再生」を押すと、読み始めます'); }, e => { console.error(e); status('準備に失敗しました'); toast(e.message, 15000); engines = null; });
+  if (doc) OCR.get(doc.cur, 0).catch(() => {});
+}
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const enter = async () => {
+  $('install').hidden = true; const miss = await Setup.missing();
+  if (miss.length) { const mb = Math.round(miss.reduce((n, k) => n + MANIFEST[k].size, 0) / 1048576); $('setup').hidden = false; $('setupnote').textContent = `文字認識と音声の部品（約${mb}MB）をダウンロードします。Wi-Fiにつなぎ、画面を開いたままお待ちください。2回目以降は、通信なしで使えます。`; return; }
+  $('setup').hidden = true; $('drop').hidden = false; ready.pdf ??= bootPdf(); ready.pdf.catch(e => { console.error(e); toast(e.message, 15000); });
+};
+$('setupgo').onclick = async () => {
+  $('setupgo').disabled = true; $('setupbar').hidden = false; awake(true); navigator.storage?.persist?.().catch(() => {});
+  try { await Setup.run(p => { $('setupbar').value = p; $('setupgo').textContent = `保存しています ${Math.floor(p * 100)}%`; }); await enter(); }
+  catch (e) { console.error(e); $('setupnote').textContent = (e.name === 'QuotaExceededError' ? '空き容量が足りません。' : /fetch|network|load failed/i.test(e.message) ? '通信が途切れました。' : e.message) + ' 保存済みの部品はそのまま使い、続きから再開できます。'; $('setupgo').textContent = '続きから保存する'; }
+  finally { $('setupgo').disabled = false; awake(false); }
+};
+$('skipinst').onclick = enter;
+(async () => {
+  cfg = {...DEF, ...(await DB.get('cfg') ?? {}), workers: 1}; if (cfg.fmt === 'wav') cfg.fmt = 'mp3-64'; drawCfg(); drawDic(); ui(); Shelf.draw();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));
+  if (ios && !standalone) $('install').hidden = false; else enter();
+})();
+const tab = t => { for (const u of ['text', 'img', 'chap', 'set']) { $('t-' + u).setAttribute('aria-selected', u === t); $('p-' + u).hidden = u !== t; } $('nav').hidden = t === 'chap' || t === 'set'; if (t === 'img' && doc) show(doc.cur, true); if (t === 'text') { Player.follow && mark(); } };
+for (const t of ['text', 'img', 'chap', 'set']) $('t-' + t).onclick = () => tab(t);
+$('pick').onclick = () => $('file').click(); $('file').onchange = e => { const f = e.target.files[0]; if (f) openPdf(f); e.target.value = ''; };
+$('open').onclick = () => { if (Export.busy && !confirmOnce('leave', '作成中の音声は中止されます。続けるにはもう一度押してください。')) return; Export.cancel(); if (Player.seg?.live !== false) Player.stop(); closeDoc(); };
+function closeDoc() { Chap.busy = false; OCR.reset(); if (doc) { doc.pdf.loadingTask.destroy(); doc.port.terminate(); } doc = null; $('main').hidden = true; $('start').hidden = false; $('open').hidden = true; $('brand').hidden = false; $('fname').textContent = ''; document.title = 'PDF読み上げ'; $('drop').querySelector('p').textContent = '縦書き・横書きの文字を認識して読み上げます。'; ui(); Shelf.draw(); }
+const browse = n => { Player.follow = false; show(n); $('p-text').scrollTop = 0; };
+$('pp').onclick = () => browse(doc.cur - 1); $('np').onclick = () => browse(doc.cur + 1); $('pno').onchange = e => { browse(+e.target.value); e.target.blur(); };
+$('fromhere').onclick = () => Player.start({page: doc.cur, idx: 0});
+$('rot').onclick = () => { if (Object.keys(doc.edits).length && !confirmOnce('rot', '回転すると、直した文は元に戻ります。続けるにはもう一度押してください。')) return; Player.stop(); Export.cancel(); OCR.reset(); doc.rot = (doc.rot + 90) % 360; doc.pages.clear(); doc.edits = {}; show(doc.cur, true); };
+$('play').onclick = () => Player.toggle(); $('prev').onclick = () => Player.step(-1); $('next').onclick = () => Player.step(1);
+let editOn = false; $('editmode').onclick = () => { editOn = !editOn; $('editmode').setAttribute('aria-pressed', editOn); $('editmode').textContent = editOn ? '直し終える' : '文を直す'; $('p-text').classList.toggle('edit', editOn); if (editOn) toast('直したい文を押してください。'); };
+$('text').onclick = e => { const s = e.target.closest('[data-i]'); if (s) editOn ? edit(+s.dataset.i) : Player.start({page: doc.cur, idx: +s.dataset.i}); };
+$('ov').onclick = e => { const i = e.target.dataset?.i; if (i !== undefined) Player.start({page: doc.cur, idx: +i}); };
+$('esave').onclick = () => saveEdit($('etext').value.trim()); $('eback').onclick = () => saveEdit(null); $('ecancel').onclick = () => $('dedit').close();
+$('detect').onclick = () => { awake(true); Chap.detect().finally(() => Player.on || awake(false)); }; $('addch').onclick = () => Chap.add(); $('export').onclick = () => Export.go(); $('stopx').onclick = () => Export.cancel();
+$('chaps').onclick = e => { const i = e.target.closest('.ch')?.dataset.i, a = e.target.dataset.a; if (a === 'del') { doc.chapters.splice(i, 1); Chap.draw(); saveDoc(); } if (a === 'go') { const c = doc.chapters[i], L = sents(c.page); Player.start({page: c.page, idx: L ? Math.max(0, L.findIndex(s => s.spans[0].i >= c.line)) : 0}); } };
+$('chaps').onchange = e => { const c = doc.chapters[e.target.closest('.ch').dataset.i]; if (e.target.type === 'checkbox') c.on = e.target.checked; else if (e.target.type === 'text') c.title = e.target.value.trim() || c.title; else { c.page = Math.max(1, Math.min(doc.n, e.target.value | 0)); c.line = 0; Chap.sort(); Chap.draw(); } saveDoc(); };
+for (const k in F) $(k).oninput = e => { cfg[k] = +e.target.value; $(k + 'v').textContent = F[k](cfg[k]); saveCfg(); Player.retune(k); };
+$('seek').oninput = e => { Player.drag = true; $('seekv').textContent = mmss(e.target.value); }; $('seek').onchange = e => { Player.drag = false; if (Player.seg) Player.el.currentTime = +e.target.value; };
+$('voice').onchange = e => { cfg.voice = +e.target.value; saveCfg(); Player.retune(); }; $('fmt').onchange = e => { cfg.fmt = e.target.value; saveCfg(); };
+$('tune').onclick = () => $('dtune').showModal(); $('dtuneok').onclick = () => $('dtune').close(); $('reset').onclick = () => { for (const k of ['speed', 'pitch', 'body', 'range', 'gap']) cfg[k] = DEF[k]; drawCfg(); saveCfg(); Player.retune('speed'); };
+$('sample').onclick = async () => { if (Player.on && !Player.paused) return toast(Player.seg?.live === false ? '再生を一時停止してからお試しください。' : '読み上げ中の声に、調整がそのまま反映されます。'); if (Player.on) Player.halt(); const e = new Audio(); e.src = wavUrl([new Float32Array(2400)], 24000); e.play().catch(() => {}); try { TTS.up || startEngines(); while (!TTS.up && engines) await new Promise(r => setTimeout(r, 200)); const a = await TTS.say('これは声の見本です。聞き取りやすい高さと速さに、調整してください。'); e.src = wavUrl([a], TTS.rate); await e.play(); } catch (x) { toast(x.message); } };
+$('adddic').onclick = () => { cfg.dic.push({w: '', r: ''}); drawDic(); $('dics').lastChild.querySelector('input').focus(); };
+$('dics').onclick = e => { if (e.target.tagName === 'BUTTON') { cfg.dic.splice(e.target.closest('.dic').dataset.i, 1); drawDic(); saveCfg(); } };
+$('dics').onchange = async e => { const r = e.target.closest('.dic'), d = cfg.dic[r.dataset.i], [w, y] = r.querySelectorAll('input'); d.w = w.value.trim(); d.r = kana(y.value); d.err = false; if (d.w && d.r) { d.err = !/^[ァ-ヶー']+$/.test(d.r); if (!d.err && TTS.up) d.err = !!await TTS.call({type: 'check', word: d.w.normalize('NFKC'), reading: d.r}).catch(() => 'x'); if (d.err || y.value !== d.r) drawDic(); } saveCfg(); };
+for (const k of ['skipNote', 'skipCaption', 'skipTable', 'skipRef']) $('o-' + k).onchange = e => { cfg[k] = e.target.checked; saveCfg(); if (doc) { if (Player.seg?.live !== false) Player.stop(); drawText(doc.cur); } };
+$('o-save').onchange = e => { cfg.save = e.target.checked; saveCfg(); };
+$('wipe').onclick = async () => { if (!confirmOnce('wipe', '本棚のPDF、認識結果、作った音声、設定をすべて消します。続けるにはもう一度押してください。')) return; Export.cancel(); Player.stop(); closeDoc(); clearTimeout(saveDoc.t); await DB.clear(); try { localStorage.clear(); } catch {} Shelf.draw(); toast('すべて消去しました。'); };
+$('shelf').onclick = $('tracks').onclick = e => Shelf.click(e);
+let rz, rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(() => doc && show(doc.cur, true), 250); });
+
+</script></body></html>

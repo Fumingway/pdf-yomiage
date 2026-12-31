@@ -1,0 +1,9 @@
+このリポジトリのライセンスについて
+
+このリポジトリには、ライセンスの異なる複数のソフトウェアと学習済みモデルが含まれます。
+全体に適用される単一のライセンスはありません。
+各部品の著作権表示、ライセンス、改変の内容は licenses/index.html と licenses フォルダをご覧ください。
+
+This repository contains third-party software and models under different licenses
+(CC BY 4.0, DINOv3 License, Apache-2.0, MIT, BSD, MPL-2.0, LGPL-3.0 and others).
+No single license covers the whole repository. See the "licenses" folder.
