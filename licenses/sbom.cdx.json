@@ -1,0 +1,4258 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:58e84cde-dadb-4aeb-bf31-d00fe3e2e6ad",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T01:55:30Z",
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "component": {
+      "bom-ref": "app",
+      "type": "application",
+      "name": "PDF読み上げ（iPhone版）",
+      "version": "1.0.0",
+      "publisher": "Fumingway",
+      "purl": "pkg:github/fumingway/pdf-yomiage",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Fumingway/pdf-yomiage"
+        },
+        {
+          "type": "website",
+          "url": "https://fumingway.github.io/pdf-yomiage/"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "file:LICENSE.txt",
+          "name": "LICENSE.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e9b6afa6d879fc44a7c61db3be1f8c03cef460a99f4be90398e5a6c4cb85e218"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "628"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:README.md",
+          "name": "README.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "f44ed836b410f9789263930565b315d0fb0a3ed2a0ea553a0a4ca846fa42632c"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3112"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:icon-180.png",
+          "name": "icon-180.png",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d54df33e94d3c97e8016fcac162334e4fa7fe73b8380af4da53f2aa197ce90a0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3354"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:icon-512.png",
+          "name": "icon-512.png",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "35ac5d2f56832a93b653ee5b5a24256cc10fcf5057d2f5e6aa518dae677ccd61"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "8542"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:index.html",
+          "name": "index.html",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "36ffafa61721868077922ccd8ee8b62344492c378f6bd5b996f1a1c7a3876cbc"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "82174"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/charset.0.bin",
+          "name": "lib/charset.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "65792fc82672346886359ac9ce88ec751d0a74169352c8383dcc01eda09d2af4"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "49748"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/enc.0.bin",
+          "name": "lib/enc.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "92b20b2f7cdba6a3923c5fdd8f158dc2ac62620c5aca630ca9a616db3b74e5b3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "2418"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/lamejs.0.bin",
+          "name": "lib/lamejs.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0be202ec162aa3042d5c5c4e6288ad326cff8cec7312c2894a0a91ad2f9aeda1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "169114"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.0.bin",
+          "name": "lib/layout.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "09861a96444add9b58061c0e2d1c3450bb27960b7f52dba5e46c19e8ed389ae1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.1.bin",
+          "name": "lib/layout.1.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d2df285f08f3e51a8aa4b666234d26907f37c2d8f26567a9d61848efddbe02b7"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.2.bin",
+          "name": "lib/layout.2.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c657c362c2aa26f126d5748923738cb1272fc351d39af79733071186eed8a20f"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.3.bin",
+          "name": "lib/layout.3.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fd56374fbf1a05b035be7b46c42d004c320866497c484a8a2e9c4fc7793318f5"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.4.bin",
+          "name": "lib/layout.4.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c63f32c438381ef0a00013887d7dc78b82888ca6e074c04c1f151aa56285aab9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.5.bin",
+          "name": "lib/layout.5.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "43392882f28e18008f437e64193979ebe5a08a61f8eeca417f457068b5e56dae"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.6.bin",
+          "name": "lib/layout.6.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0e8a0ae1cc9dee80a08ec7c724bc990ee449ac51706d7490ae8bd2a485b165ac"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.7.bin",
+          "name": "lib/layout.7.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "75d1daffaf1c75c6e5c9ec31cb8b07bd6278fc49e9affe0968bb5cbf321505c2"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.8.bin",
+          "name": "lib/layout.8.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d5012b58cd2f6806afcf45421144a8629e999c7a5a290d82141e24de8259f4f0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.9.bin",
+          "name": "lib/layout.9.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c884d9db7a13138ceb52556b3b409c00db0b72698bb3184a06a0a133c70d0e26"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.10.bin",
+          "name": "lib/layout.10.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "37da0ae879bb5b5730a220def784ccff51acbbea93848ce8de4ce55aee4aa45f"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/layout.11.bin",
+          "name": "lib/layout.11.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e78e7fcfff950f056de77e6826d6c2354770ccda5bbb5c10dcdc4ffdac3460f7"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1780965"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ocr.0.bin",
+          "name": "lib/ocr.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2101d44c4c024599d6b8ddd2d270cae4dad80bbd227117ee5d2aeba6530bc291"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "31691"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ort.0.bin",
+          "name": "lib/ort.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e38f7ced1dfb7f22b41fb8d36d4096db7200731dddea16dc898496b94969e813"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "77218"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ortwasm.0.bin",
+          "name": "lib/ortwasm.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9a067740995bd85710d894302c6e8532e10528fb02e08793b845bf864dd61c29"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ortwasm.1.bin",
+          "name": "lib/ortwasm.1.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b796cc87a164b3d559b5685dd9e6dffc133d52176ae3f7ecce5926e617e5e054"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ortwasm.2.bin",
+          "name": "lib/ortwasm.2.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ec3cfa72377e01c5a2c886246d17fb4af6da2dcf3c20703ea68fd30f6289d9a0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ortwasm.3.bin",
+          "name": "lib/ortwasm.3.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "bedcf5ae8cc888719649574fab4f4842d3862c4ce55473d30380bef2d0b29136"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ortwasm.4.bin",
+          "name": "lib/ortwasm.4.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c6ebbca044b27829e4b8ed24fd85514a08d28122f122b713c6ffeddbfe20d2dd"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "848852"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/pdf.0.bin",
+          "name": "lib/pdf.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "537769"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/pdfdata.0.bin",
+          "name": "lib/pdfdata.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "39461b71087ff71dc116d4592702c21600fc4b8e13e1b95591d260c3e3903e5f"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "2398885"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/pdfworker.0.bin",
+          "name": "lib/pdfworker.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3e3d42ecbb5f34083e887c5621edd245607f102d0fbc6bed368b2ea8d0a7ff3e"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1327740"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.0.bin",
+          "name": "lib/rec50.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "cbbb45f048cc14e6399d6371242c247eed082429ff6d41bbf04cd1688263ba64"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.1.bin",
+          "name": "lib/rec50.1.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9bd32810c143273b3adc4ae4b021777fc662f2af44d85755e21f0f1efaddb2f8"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.2.bin",
+          "name": "lib/rec50.2.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fe0885d61640ab0e8d8fb14050fdfd44b0e95fe2a9fba07f3db6989141fc4d75"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.3.bin",
+          "name": "lib/rec50.3.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "41621c701987b784874d802a6e55808c4c7931b0886e1a0e3186d4a7d0d4b022"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.4.bin",
+          "name": "lib/rec50.4.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "842ae95ba7ae5d366eb6de762187cf876d2da90935e24b69f223c28f9d142c05"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.5.bin",
+          "name": "lib/rec50.5.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a6985f8e30cf909bcb6e495fd711714f02489949bc534217a9e8f72e80d85291"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.6.bin",
+          "name": "lib/rec50.6.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7ebd642fd091031c0f393b0db1cc4b10aaaab986d31e02c89c8cae776ba321f3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.7.bin",
+          "name": "lib/rec50.7.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7f21bb2596965f66a7ef0958fbdf5c1533034eb8bc939721640ffbda7c152a30"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.8.bin",
+          "name": "lib/rec50.8.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7084a13dab93f6f17f6c9e07baa7d82f6b14ff0894870e9bb35d133b51161e9a"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.9.bin",
+          "name": "lib/rec50.9.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4c1ea0fb3a9a6c9a6963a71700164c882e4493e4a517e78c1f2c8bc19345b3fe"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec50.10.bin",
+          "name": "lib/rec50.10.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8483ad6e24db601108b35f5ede7bfc5054b4cb7c6c751283a003e3b5e3db12fc"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "2808553"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.0.bin",
+          "name": "lib/rec100.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e426f2e6e15dda99517d42d8f0b07930699b6e4aa696bcb0c211f17b210982a1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.1.bin",
+          "name": "lib/rec100.1.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3254c0f734892a4ab84ecd107ae93037138f63be174c7c519af15a6099b667a5"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.2.bin",
+          "name": "lib/rec100.2.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a022f40c9d3bfd4e35f909d6e90bfb1db2555c33b4f677b57d3c7daf3674a487"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.3.bin",
+          "name": "lib/rec100.3.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b958df3d04609760413ce16748b6b15e9565b0a59411f7bc004af235f285831a"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.4.bin",
+          "name": "lib/rec100.4.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e3168256ac150fe37033ff100e45d49a0634ec30e99094e079a15c2beb8849ab"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.5.bin",
+          "name": "lib/rec100.5.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a71924fdeef92440d59719d0cd07f06128eefc74de0a906fd890e5f10fefc648"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.6.bin",
+          "name": "lib/rec100.6.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b0ddc43a47db752caf8e93722c613ff1f00f891434b6d86bac5a3e12e837dd67"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.7.bin",
+          "name": "lib/rec100.7.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7a9034a5b27e393a7bdef478d47516648b3507498ca7ca051bb51d7bbeb4536b"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.8.bin",
+          "name": "lib/rec100.8.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6e896a6c5aa7e162dd07bfb3d0fd21169c37ee2ea02f0a23a61d1237061aaeb8"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.9.bin",
+          "name": "lib/rec100.9.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6cbdff7e0db15368bd6912b9c3dd6662c052e9c7e7584cf622731b0e8fc7aaa5"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.10.bin",
+          "name": "lib/rec100.10.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2aacf1a3b258b061a82c80ae1d5b0472b1b51fe5478964c2c26f68527fda1d41"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.11.bin",
+          "name": "lib/rec100.11.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "bcaf9918417841edb5e77492e96dbbe6ed2208e659c7fb6734cebb4026d327b0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/rec100.12.bin",
+          "name": "lib/rec100.12.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5acd6ec17f66eb3d5964e8e24f11f3b51fd3cbeb7eb9d86dd4d3a29c56cbdaa9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "588187"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/tts.0.bin",
+          "name": "lib/tts.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2deb562a5967b6e0b2da4dec009b7739de46bd3cb850e58b40d3908bc6c6bb62"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "20530"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ttsjs_relaxed.0.bin",
+          "name": "lib/ttsjs_relaxed.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9645073aa70d25f7976d6a08fd1effcc166a97617dfb71b9a8c5cbd3deee9fd3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "15341"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ttsjs_simd.0.bin",
+          "name": "lib/ttsjs_simd.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9645073aa70d25f7976d6a08fd1effcc166a97617dfb71b9a8c5cbd3deee9fd3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "15341"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ttswasm_relaxed.0.bin",
+          "name": "lib/ttswasm_relaxed.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "55d4159cd0e62c50001d48c374b036be6c10dc374607c2ad58e79623bdf7a5d0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "184218"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/ttswasm_simd.0.bin",
+          "name": "lib/ttswasm_simd.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "25cd8696cee0b0026e3761b4b18715c76c825b16412bb841ea082f0504cc37fe"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "182606"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/voice.0.bin",
+          "name": "lib/voice.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d935b5e8e6e494eff7ec5002b96a400bab630c7d225cc451004a9a7153f3553a"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/voice.1.bin",
+          "name": "lib/voice.1.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e4b71e58b5db60fd36a99de8a3791159f4e85b0761cd95f85199b104f6a9f29b"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1550656"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/words.0.bin",
+          "name": "lib/words.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "193974"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomi.0.bin",
+          "name": "lib/yomi.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e9d0d9efab1b51b5b6b9c82117780e716528d7930cf7c0206506f79424f49854"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomi.1.bin",
+          "name": "lib/yomi.1.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6e55c8f90737672e1743fe34e296cb5048bec0347eb1a98729db227b27667c19"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomi.2.bin",
+          "name": "lib/yomi.2.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "acb9d2d26e391d24121ac1380a3875a9b638c3fe8d541d828bfdeeb40c505edb"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "3500000"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomi.3.bin",
+          "name": "lib/yomi.3.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7b9e25e9a5c7dcebaa7636fdb366e302c030165cc7f6723defb7591d93cddbf4"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "732544"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomijs_relaxed.0.bin",
+          "name": "lib/yomijs_relaxed.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b5c7aab6ad2aeb3ca10ac7ac59b5e8c2a50223c2d58aa2f556be0a233e105bc9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "18645"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomijs_simd.0.bin",
+          "name": "lib/yomijs_simd.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b5c7aab6ad2aeb3ca10ac7ac59b5e8c2a50223c2d58aa2f556be0a233e105bc9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "18645"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomiwasm_relaxed.0.bin",
+          "name": "lib/yomiwasm_relaxed.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "927404ff54f5c8e58265655a3e63726fd9e728fb92b1a146eb4d501acf83bdb9"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "246814"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:lib/yomiwasm_simd.0.bin",
+          "name": "lib/yomiwasm_simd.0.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3f37dcf7e67a6d8245bdf78e492367787fccad40956fecda7009c8834c1c497f"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "245292"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/adobe-cmaps.txt",
+          "name": "licenses/adobe-cmaps.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "2080"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/brotli.txt",
+          "name": "licenses/brotli.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2a57418d6b10947fe0dfbec3a600269e2745136c125cbf15b256e5ae18af23cb"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1083"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/chibi-rust-libraries.txt",
+          "name": "licenses/chibi-rust-libraries.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3a26379ae721b00bdf4289e649e5c99b0a8a5c97327daf6a9aaff6a3a7ac4005"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "28371"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/chibi.txt",
+          "name": "licenses/chibi.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "11341"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/core-js.txt",
+          "name": "licenses/core-js.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b87653fff2d44426ab5cd4723cee3b1364dc8d35a0acdf098c54689543123bf8"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1134"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/dinov3.txt",
+          "name": "licenses/dinov3.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "25d122eb8f5b880fd23c736fb6ea8018ee45c12237e00b8a86d14c653904999e"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "7503"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/emscripten.txt",
+          "name": "licenses/emscripten.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "5093"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/foxit-fonts.txt",
+          "name": "licenses/foxit-fonts.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1553"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/gpl-3.0.txt",
+          "name": "licenses/gpl-3.0.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "34674"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/icc-profile.txt",
+          "name": "licenses/icc-profile.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "286e4fd7b447330b2c88e23890e3cd0a9d38cb398d4a59cb247f578ccbda3213"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "6553"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/index.html",
+          "name": "licenses/index.html",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8341f4f3dd41027800aacdb08c702efb0f8047d429b0efa0c7d71ecc6da71bb8"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "7095"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/jbig2.txt",
+          "name": "licenses/jbig2.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "12862"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/lamejs-1.2.7-source.zip",
+          "name": "licenses/lamejs-1.2.7-source.zip",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "414ca8e1a1b532498a16a5ff957d5b69103cc27d034de000be59f67bc6ec2937"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "464727"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/lamejs-replace.txt",
+          "name": "licenses/lamejs-replace.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ba27f1824424e98f691844fa1faccca9ae727126c38c328bcffd3f9619aa978e"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "596"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/lamejs.txt",
+          "name": "licenses/lamejs.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "424"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/lgpl-3.0.txt",
+          "name": "licenses/lgpl-3.0.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "42098"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/musl.txt",
+          "name": "licenses/musl.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "6196"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/ndlocr-lite-dependencies.txt",
+          "name": "licenses/ndlocr-lite-dependencies.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "73bf4bb88c77c302c00e7c237460beff4c63219c73c7521dab0f2f79dca324e6"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "105169"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/ndlocr-lite.txt",
+          "name": "licenses/ndlocr-lite.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "12538e73c4a1e05fc0c0b75d9d4de657f139d94ebc5f44b03a84cc1f793358f0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "18653"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/ndlocrlite-web.txt",
+          "name": "licenses/ndlocrlite-web.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0ef5cb01bba57cda8ab4181cf183dbca247182d9da1581b9af027034bdf9fce2"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "860"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/onnxruntime-third-party.txt",
+          "name": "licenses/onnxruntime-third-party.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "338088"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/onnxruntime.txt",
+          "name": "licenses/onnxruntime.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1073"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/openjpeg.txt",
+          "name": "licenses/openjpeg.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "2112"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/pdfjs-jbig2.txt",
+          "name": "licenses/pdfjs-jbig2.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "555"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/pdfjs-openjpeg.txt",
+          "name": "licenses/pdfjs-openjpeg.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1285"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/pdfjs-qcms.txt",
+          "name": "licenses/pdfjs-qcms.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1036"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/pdfjs.txt",
+          "name": "licenses/pdfjs.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "10174"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/qcms.txt",
+          "name": "licenses/qcms.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1121"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:licenses/tiny-voca.txt",
+          "name": "licenses/tiny-voca.txt",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "11358"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:manifest.webmanifest",
+          "name": "manifest.webmanifest",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1718384d9101c4f2c10cb3bd9945b09de8cd84928522594c8c7a0940045bab93"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "305"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:sw.js",
+          "name": "sw.js",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9922efbd6237dfe0db5ca6f3ed5101d59bf8897472ece486801f4572f23383bf"
+            }
+          ],
+          "properties": [
+            {
+              "name": "pdf-yomiage:size",
+              "value": "1019"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pdfjs",
+      "name": "pdfjs-dist",
+      "version": "6.5.438",
+      "supplier": {
+        "name": "Mozilla Foundation"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "be0f0fc35c7e0052b2e00303be1b9697970e615f1debdf14a0400da0516173bf61a970e7650aa7397a31c371c6f74ed61ce8352583af2e13fbe7a6e875d171a4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright 2024 Mozilla Foundation",
+      "purl": "pkg:npm/pdfjs-dist@6.5.438",
+      "pedigree": {
+        "notes": "ワーカー部分を従来型ワーカーで動くよう包み直し。Liberation フォントと QuickJS は除外"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mozilla/pdf.js"
+        },
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdf"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfworker"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "pdfjs.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "Opera Software ASA（murmurhash3）、Glyph & Cog, LLC（flate_stream）などに由来するソース片を含む"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corejs",
+      "name": "core-js",
+      "version": "3.51.0",
+      "supplier": {
+        "name": "CoreJS Company"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "© 2013–2025 Denis Pushkarev (zloirock.ru), 2025–2026 CoreJS Company (core-js.io)",
+      "purl": "pkg:npm/core-js@3.51.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/zloirock/core-js"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdf"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfworker"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（pdf.js のファイル内の版表示）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "core-js.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "brotli",
+      "name": "Brotli decoder (google/brotli)",
+      "supplier": {
+        "name": "Google Inc."
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors; Copyright 2017 Google Inc.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/google/brotli"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfworker"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（pdf.js のソースマップと配布物の照合）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "brotli.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物に記載なし"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "cmaps",
+      "name": "Adobe CMap Resources",
+      "supplier": {
+        "name": "Adobe Systems Incorporated"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright 1990-2009 Adobe Systems Incorporated",
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（同梱ファイル）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "adobe-cmaps.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物に記載なし"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "foxit",
+      "name": "Foxit fonts (PDFium)",
+      "supplier": {
+        "name": "PDFium Authors"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright 2014 PDFium Authors",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://pdfium.googlesource.com/pdfium/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（同梱ファイル）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "foxit-fonts.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物に記載なし"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "icc",
+      "name": "CGATS001Compat-v2-micro.icc",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（同梱ファイル）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "icc-profile.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は v2-micro（ファイル名による）"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "jbig2",
+      "name": "PDFium JBIG2 decoder (jbig2.wasm)",
+      "supplier": {
+        "name": "PDFium Authors"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        },
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright 2014 The PDFium Authors",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://pdfium.googlesource.com/pdfium/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（同梱ファイルとライセンス文書）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "jbig2.txt, pdfjs-jbig2.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物に記載なし"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "openjpeg",
+      "name": "OpenJPEG (openjpeg.wasm)",
+      "supplier": {
+        "name": "Universite catholique de Louvain ほか"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium ほか",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/uclouvain/openjpeg"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "openjpeg.txt, pdfjs-openjpeg.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物に記載なし"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "qcms",
+      "name": "qcms (qcms_bg.wasm)",
+      "supplier": {
+        "name": "Mozilla Corporation"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright (C) 2009-2024 Mozilla Corporation; Copyright (C) 1998-2007 Marti Maria",
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "pdfdata"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "qcms.txt, pdfjs-qcms.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物に記載なし"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort",
+      "name": "onnxruntime-web",
+      "version": "1.31.1",
+      "supplier": {
+        "name": "Microsoft Corporation"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e46787f9b590f87c4cd74cfb7ab1a5b16aabcabc0c6d2be6ff5b6422c2934f8f20d1f235f555d5542e37e6de2ded5b0f75241e4bb366b993d7ad0ef793cd9447"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) Microsoft Corporation",
+      "purl": "pkg:npm/onnxruntime-web@1.31.1",
+      "pedigree": {
+        "notes": "JavaScript 部分を従来型ワーカーで動くよう包み直し。wasm は無改変"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/onnxruntime"
+        },
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ort"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ortc",
+      "name": "onnxruntime-common",
+      "version": "1.31.1",
+      "supplier": {
+        "name": "Microsoft Corporation"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "17e9e760d890b66349f7957a47f8ac049aa2569740342aec30483539a17e0646e5dc602dcd62d1ecd835ecb77442d62d609ca8b4e1cf2733909f563a3cb663a6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) Microsoft Corporation",
+      "purl": "pkg:npm/onnxruntime-common@1.31.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/onnxruntime"
+        },
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/onnxruntime-common/-/onnxruntime-common-1.31.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ort"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（結合済み JavaScript 内の版表示）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-protobuf",
+      "name": "Protocol Buffers",
+      "version": "33.6",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "051fee744fcca04dab37eb009d49aa3e9546acda"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright 2008 Google Inc.",
+      "purl": "pkg:github/protocolbuffers/protobuf@v33.6",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/protocolbuffers/protobuf"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protobuf-33.6.tar.gz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-onnx",
+      "name": "ONNX",
+      "version": "1.22.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2b2cd58ac7a26df5371266149e0c76776330cdf1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/onnx/onnx@v1.22.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/onnx/onnx"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/onnx/onnx/archive/refs/tags/v1.22.0.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-abseil_cpp",
+      "name": "Abseil C++",
+      "version": "20250814.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "a9eb1d648cbca4d4d788737e971a6a7a63726b07"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/abseil/abseil-cpp@20250814.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/abseil/abseil-cpp"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/abseil/abseil-cpp/archive/refs/tags/20250814.0.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-re2",
+      "name": "RE2",
+      "version": "2024-07-02",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "646e1728269cde7fcef990bf4a8e87b047882e88"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/google/re2@2024-07-02",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/google/re2"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/google/re2/archive/refs/tags/2024-07-02.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-eigen",
+      "name": "Eigen",
+      "version": "1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "05b19b49e6fbb91246be711d801160528c135e34"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/eigen-mirror/eigen@1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/eigen-mirror/eigen"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/eigen-mirror/eigen/archive/1d8b82b0740839c0de7f1242a3585e3390ff5f33/eigen-1d8b82b0740839c0de7f1242a3585e3390ff5f33.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "3.4 系のコミット。MPL-2.0 のソースは入手元URLから取得可能"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-flatbuffers",
+      "name": "FlatBuffers",
+      "version": "23.5.26",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "59422c3b5e573dd192fead2834d25951f1c1670c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/google/flatbuffers@v23.5.26",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/google/flatbuffers"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/google/flatbuffers/archive/refs/tags/v23.5.26.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-json",
+      "name": "JSON for Modern C++ (nlohmann/json)",
+      "version": "3.11.3",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5e88795165cc8590138d1f47ce94ee567b85b4d6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/nlohmann/json@v3.11.3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nlohmann/json"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-safeint",
+      "name": "SafeInt",
+      "version": "3.0.28",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "23f252040ff6cb9f1fd18575b32fa8fb5928daac"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/dcleblanc/safeint@3.0.28",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/dcleblanc/SafeInt"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/dcleblanc/SafeInt/archive/refs/tags/3.0.28.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-microsoft_gsl",
+      "name": "Microsoft GSL",
+      "version": "4.2.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1094e3bb7a8af763dcb136ccd676e6e75e614eec"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/microsoft/gsl@v4.2.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/GSL"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/microsoft/GSL/archive/refs/tags/v4.2.1.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-date",
+      "name": "HowardHinnant/date",
+      "version": "3.0.1",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "2dac0c81dc54ebdd8f8d073a75c053b04b56e159"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/howardhinnant/date@v3.0.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/HowardHinnant/date"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.1.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（ONNX Runtime の依存定義。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "wasm 内に痕跡なし。実際の組み込みは未確認"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ort-mp11",
+      "name": "Boost.Mp11",
+      "version": "1.82.0",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "9bc9e01dffb64d9e0773b2e44d2f22c51aace063"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:github/boostorg/mp11@boost-1.82.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/boostorg/mp11"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/boostorg/mp11/archive/refs/tags/boost-1.82.0.zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（ONNX Runtime の依存定義。版は ONNX Runtime v1.31.1 の cmake/deps.txt による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "wasm 内に痕跡なし（ヘッダーのみのライブラリ）。実際の組み込みは未確認"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "emscripten",
+      "name": "Emscripten runtime",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/emscripten-core/emscripten"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（ONNX Runtime Web の README（Emscripten でビルド））"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "onnxruntime-third-party.txt, emscripten.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物から特定できず。pdf.js の一部の wasm にも含まれる可能性あり"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "musl",
+      "name": "musl libc",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://musl.libc.org/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ortwasm"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（Emscripten の標準構成）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "musl.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版は配布物から特定できず"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "chibi",
+      "name": "chibi-runtime",
+      "version": "0.6.0",
+      "supplier": {
+        "name": "simulacra-inc"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "63b6cfbb2bf05b845e33130d7560b240a9e7f9f107b8be374a5f96e73b83a92e0898b7413fcdb121599256fb94466a43f9300d070d7e8a330b73c4f93600a569"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/chibi-runtime@0.6.0",
+      "pedigree": {
+        "notes": "通信部分を除き、従来型ワーカーで動くよう包み直し。wasm は無改変"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/simulacra-inc/chibi-runtime"
+        },
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/chibi-runtime/-/chibi-runtime-0.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "tts"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttsjs_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomijs_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttsjs_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomijs_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-wasm-bindgen",
+      "name": "wasm-bindgen",
+      "version": "0.2.130",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/wasm-bindgen@0.2.130",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/wasm-bindgen/wasm-bindgen"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-wasm-bindgen-shared",
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.130",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/wasm-bindgen-shared@0.2.130",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/wasm-bindgen/wasm-bindgen"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-cfg-if",
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/cfg-if@1.0.5",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/rust-lang/cfg-if"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-serde_json",
+      "name": "serde_json",
+      "version": "1.0.157",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/serde_json@1.0.157",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/serde-rs/json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-itoa",
+      "name": "itoa",
+      "version": "1.0.19",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/itoa@1.0.19",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/dtolnay/itoa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-memchr",
+      "name": "memchr",
+      "version": "2.8.3",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Unlicense OR MIT",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/memchr@2.8.3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BurntSushi/memchr"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-serde",
+      "name": "serde",
+      "version": "1.0.229",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/serde@1.0.229",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/serde-rs/serde"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-serde_core",
+      "name": "serde_core",
+      "version": "1.0.229",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/serde_core@1.0.229",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/serde-rs/serde"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-zmij",
+      "name": "zmij",
+      "version": "1.0.23",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/zmij@1.0.23",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/dtolnay/zmij"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（chibi-runtime の Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ruststd",
+      "name": "Rust standard library",
+      "version": "1.95.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/rust-lang/rust"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内のビルド識別子（59807616e1fa）。版は rust-toolchain.toml による）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-hashbrown",
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "copyright": "Copyright (c) 2016 Amanieu d'Antras",
+      "purl": "pkg:cargo/hashbrown@0.16.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/rust-lang/hashbrown"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-dlmalloc",
+      "name": "dlmalloc",
+      "version": "0.2.11",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "copyright": "Copyright (c) 2014 Alex Crichton",
+      "purl": "pkg:cargo/dlmalloc@0.2.11",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/alexcrichton/dlmalloc-rs"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（wasm 内の文字列）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rs-compiler_builtins",
+      "name": "compiler_builtins",
+      "version": "0.1.160",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT AND Apache-2.0 WITH LLVM-exception",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:cargo/compiler_builtins@0.1.160",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/rust-lang/rust"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_relaxed"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ttswasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomiwasm_simd"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "構成定義から推定（Rust 1.95.0 の library/Cargo.lock）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi-rust-libraries.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "数学関数 libm（MIT）を含む"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lamejs",
+      "name": "@breezystack/lamejs",
+      "version": "1.2.7",
+      "supplier": {
+        "name": "shijinyu ほか"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eb073b724eb972d03be47abb1581d3b53bc69d8b3a9ac81dc6249420243e034d6754e5a0eabaa8b9907c21dcad79195fa58622168be47faedd21e3a05885334c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "LAME プロジェクト、zhuker、shijinyu ほか",
+      "purl": "pkg:npm/%40breezystack/lamejs@1.2.7",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/shijinyu/lamejs"
+        },
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@breezystack/lamejs/-/lamejs-1.2.7.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "lamejs"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "lgpl-3.0.txt, gpl-3.0.txt, lamejs.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "対応するソースコードを同梱（lamejs-1.2.7-source.zip）。上流の表記は「LGPL-3.0」"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "ndl-layout",
+      "name": "deim-s-1024x1024-261124.onnx",
+      "version": "2.0.0",
+      "supplier": {
+        "name": "国立国会図書館"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9a41c8453dd687f370bee199fd6d47ecf583cc14f1d839a0b416db39b356e8c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0",
+            "acknowledgement": "declared"
+          }
+        },
+        {
+          "license": {
+            "name": "DINOv3 License",
+            "url": "https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "© 国立国会図書館",
+      "purl": "pkg:github/ndl-lab/ndlocr-lite@339d8e458774f8f63b833135df16ccae500eb04a#src/model/deim-s-1024x1024-261124.onnx",
+      "pedigree": {
+        "notes": "配布用に分割（結合後の内容は同一）"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ndl-lab/ndlocr-lite"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "layout"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "ndlocr-lite.txt, ndlocr-lite-dependencies.txt, dinov3.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "文字の配置を認識するモデル。NDLOCR-Lite v2.0.0。DINOv3（Meta Platforms, Inc.）を基にしたモデル"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "ndl-rec50",
+      "name": "parseq-ndl-24x384-50-tiny-278epoch-261124.onnx",
+      "version": "2.0.0",
+      "supplier": {
+        "name": "国立国会図書館"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d3dd9e7733aeff5c9f50687c7da6e8d01915a0bf07cfbefe1d9ac58241c61471"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "© 国立国会図書館",
+      "purl": "pkg:github/ndl-lab/ndlocr-lite@339d8e458774f8f63b833135df16ccae500eb04a#src/model/parseq-ndl-24x384-50-tiny-278epoch-261124.onnx",
+      "pedigree": {
+        "notes": "配布用に分割（結合後の内容は同一）"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ndl-lab/ndlocr-lite"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "rec50"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "ndlocr-lite.txt, ndlocr-lite-dependencies.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "文字認識モデル（中）。NDLOCR-Lite v2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "ndl-rec100",
+      "name": "parseq-ndl-24x768-100-tiny-153epoch-261124.onnx",
+      "version": "2.0.0",
+      "supplier": {
+        "name": "国立国会図書館"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "06462b0dbd5b0b8508545c8c3d485cf20dbf4ffa652fe145e69c9e7457080602"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "© 国立国会図書館",
+      "purl": "pkg:github/ndl-lab/ndlocr-lite@339d8e458774f8f63b833135df16ccae500eb04a#src/model/parseq-ndl-24x768-100-tiny-153epoch-261124.onnx",
+      "pedigree": {
+        "notes": "配布用に分割（結合後の内容は同一）"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ndl-lab/ndlocr-lite"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "rec100"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "ndlocr-lite.txt, ndlocr-lite-dependencies.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "文字認識モデル（長）。NDLOCR-Lite v2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "ndl-charset",
+      "name": "NDLOCR-Lite 文字セット",
+      "version": "2.0.0",
+      "supplier": {
+        "name": "国立国会図書館"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "© 国立国会図書館",
+      "purl": "pkg:github/ndl-lab/ndlocr-lite@339d8e458774f8f63b833135df16ccae500eb04a",
+      "pedigree": {
+        "notes": "設定ファイルから文字の一覧を抽出"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ndl-lab/ndlocr-lite"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "charset"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "ndlocr-lite.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ndlweb",
+      "name": "ndlocrlite-web",
+      "version": "b37713366fd66eae5d26af0ddb779748fa5fe5d7",
+      "supplier": {
+        "name": "橋本雄太"
+      },
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2025 Yuta Hashimoto",
+      "purl": "pkg:github/yuta1984/ndlocrlite-web@b37713366fd66eae5d26af0ddb779748fa5fe5d7",
+      "pedigree": {
+        "notes": "一部の処理だけを取り出し、型注釈を除いて結合"
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/yuta1984/ndlocrlite-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "ocr"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "ndlocrlite-web.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "版の表示がないためコミットで特定"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "hf-voice",
+      "name": "chibi-tts-int8.gguf",
+      "version": "f1d97065f3bd87586e2af41aef24e9acc8569c95",
+      "supplier": {
+        "name": "simulacra-inc"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38b778d93e4defa6567f4ecf976be129b7e39ae456b16996d4a2fe670a248b66"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/simulacra-inc/chibi-tts@f1d97065f3bd87586e2af41aef24e9acc8569c95",
+      "pedigree": {
+        "notes": "配布用に分割（結合後の内容は同一）"
+      },
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/simulacra-inc/chibi-tts"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "voice"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi.txt, tiny-voca.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "音声合成モデル。tiny-voca（Apache-2.0）を基にし、Irodori-TTS v4.1-Small（MIT）の合成音声で学習"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "hf-yomi",
+      "name": "chibi-yomi-int8.gguf",
+      "version": "d76d99c3c193db5bdd3086cb1723e80fb70749fd",
+      "supplier": {
+        "name": "simulacra-inc"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "340682bf27f951d72f36e963c93589c1267a05eaee698f82f9c539dc345feebc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/simulacra-inc/chibi-yomi@d76d99c3c193db5bdd3086cb1723e80fb70749fd",
+      "pedigree": {
+        "notes": "配布用に分割（結合後の内容は同一）"
+      },
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "yomi"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "漢字の読みのモデル。事前学習に日本語版ウィキペディア（CC BY-SA 4.0）と Haqumei（Apache-2.0）を使用"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "hf-words",
+      "name": "words.tsv",
+      "version": "d76d99c3c193db5bdd3086cb1723e80fb70749fd",
+      "supplier": {
+        "name": "simulacra-inc"
+      },
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/simulacra-inc/chibi-yomi@d76d99c3c193db5bdd3086cb1723e80fb70749fd",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/simulacra-inc/chibi-yomi"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pdf-yomiage:asset",
+          "value": "words"
+        },
+        {
+          "name": "pdf-yomiage:evidence",
+          "value": "実物で確認（ビルド元とハッシュ値の一致）"
+        },
+        {
+          "name": "pdf-yomiage:licenseFile",
+          "value": "chibi.txt"
+        },
+        {
+          "name": "pdf-yomiage:note",
+          "value": "漢字の読みの単語表"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app",
+      "dependsOn": [
+        "pdfjs",
+        "ort",
+        "chibi",
+        "lamejs",
+        "ndl-layout",
+        "ndl-rec50",
+        "ndl-rec100",
+        "ndl-charset",
+        "ndlweb",
+        "hf-voice",
+        "hf-yomi",
+        "hf-words"
+      ]
+    },
+    {
+      "ref": "pdfjs",
+      "dependsOn": [
+        "corejs",
+        "brotli",
+        "cmaps",
+        "foxit",
+        "icc",
+        "jbig2",
+        "openjpeg",
+        "qcms"
+      ]
+    },
+    {
+      "ref": "corejs",
+      "dependsOn": []
+    },
+    {
+      "ref": "brotli",
+      "dependsOn": []
+    },
+    {
+      "ref": "cmaps",
+      "dependsOn": []
+    },
+    {
+      "ref": "foxit",
+      "dependsOn": []
+    },
+    {
+      "ref": "icc",
+      "dependsOn": []
+    },
+    {
+      "ref": "jbig2",
+      "dependsOn": []
+    },
+    {
+      "ref": "openjpeg",
+      "dependsOn": []
+    },
+    {
+      "ref": "qcms",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort",
+      "dependsOn": [
+        "ortc",
+        "ort-protobuf",
+        "ort-onnx",
+        "ort-abseil_cpp",
+        "ort-re2",
+        "ort-eigen",
+        "ort-flatbuffers",
+        "ort-json",
+        "ort-safeint",
+        "ort-microsoft_gsl",
+        "ort-date",
+        "ort-mp11",
+        "emscripten"
+      ]
+    },
+    {
+      "ref": "ortc",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-protobuf",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-onnx",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-abseil_cpp",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-re2",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-eigen",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-flatbuffers",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-json",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-safeint",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-microsoft_gsl",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-date",
+      "dependsOn": []
+    },
+    {
+      "ref": "ort-mp11",
+      "dependsOn": []
+    },
+    {
+      "ref": "emscripten",
+      "dependsOn": [
+        "musl"
+      ]
+    },
+    {
+      "ref": "musl",
+      "dependsOn": []
+    },
+    {
+      "ref": "chibi",
+      "dependsOn": [
+        "rs-wasm-bindgen",
+        "rs-serde_json",
+        "ruststd"
+      ]
+    },
+    {
+      "ref": "rs-wasm-bindgen",
+      "dependsOn": [
+        "rs-wasm-bindgen-shared",
+        "rs-cfg-if"
+      ]
+    },
+    {
+      "ref": "rs-wasm-bindgen-shared",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-cfg-if",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-serde_json",
+      "dependsOn": [
+        "rs-itoa",
+        "rs-memchr",
+        "rs-serde",
+        "rs-serde_core",
+        "rs-zmij"
+      ]
+    },
+    {
+      "ref": "rs-itoa",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-memchr",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-serde",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-serde_core",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-zmij",
+      "dependsOn": []
+    },
+    {
+      "ref": "ruststd",
+      "dependsOn": [
+        "rs-hashbrown",
+        "rs-dlmalloc",
+        "rs-compiler_builtins"
+      ]
+    },
+    {
+      "ref": "rs-hashbrown",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-dlmalloc",
+      "dependsOn": []
+    },
+    {
+      "ref": "rs-compiler_builtins",
+      "dependsOn": []
+    },
+    {
+      "ref": "lamejs",
+      "dependsOn": []
+    },
+    {
+      "ref": "ndl-layout",
+      "dependsOn": []
+    },
+    {
+      "ref": "ndl-rec50",
+      "dependsOn": []
+    },
+    {
+      "ref": "ndl-rec100",
+      "dependsOn": []
+    },
+    {
+      "ref": "ndl-charset",
+      "dependsOn": []
+    },
+    {
+      "ref": "ndlweb",
+      "dependsOn": []
+    },
+    {
+      "ref": "hf-voice",
+      "dependsOn": []
+    },
+    {
+      "ref": "hf-yomi",
+      "dependsOn": []
+    },
+    {
+      "ref": "hf-words",
+      "dependsOn": []
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "ort",
+        "pdfjs",
+        "chibi"
+      ]
+    }
+  ]
+}
